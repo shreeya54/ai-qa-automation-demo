@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "base": "main",
+  "skills": {
+    "path": ".claude/skills"
+  },
+  "node": "24",
+  "runners": {
+    "linux": "ubuntu-latest"
+  },
+  "timeouts": {
+    "gate": 45,
+    "web": 30,
+    "mobile": 60,
+    "report": 15
+  },
+  "evidenceDays": 90,
+  "web": {
+    "dir": "e2e",
+    "app": {
+      "start": "npm ci && npx vite --mode qa --port 5199 --strictPort",
+      "url": "http://localhost:5199",
+      "ready": "/"
+    },
+    "secrets": [
+      "VITE_SUPABASE_URL",
+      "VITE_SUPABASE_ANON_KEY",
+      "MAILTRAP_API_TOKEN",
+      "MAILTRAP_ACCOUNT_ID",
+      "MAILTRAP_INBOX_ID",
+      "E2E_INBOX",
+      "QA_LANDLORD_EMAIL",
+      "QA_LANDLORD_PASSWORD",
+      "QA_LANDLORD2_EMAIL",
+      "QA_LANDLORD2_PASSWORD"
+    ],
+    "shards": {
+      "pr": 1,
+      "nightly": 1
+    },
+    "browsers": {
+      "pr": "chromium",
+      "full": "chromium firefox webkit"
+    },
+    "suites": {
+      "pr": [
+        "--project=chromium",
+        "--project=phone"
+      ],
+      "smoke": [
+        "--grep",
+        "@smoke",
+        "--project=chromium"
+      ],
+      "full": [],
+      "readonly": [
+        "--project=chromium"
+      ]
+    },
+    "visual": {
+      "os": "ubuntu-24.04",
+      "packages": [
+        "fonts-noto-core",
+        "fonts-noto-color-emoji"
+      ]
+    }
+  },
+  "codeCoverage": false,
+  "triggers": {
+    "pr": {
+      "mobile": false,
+      "newestMain": "off"
+    },
+    "deploy": {
+      "on": "dispatch",
+      "environment": "qa"
+    },
+    "nightly": {
+      "cron": "30 18 * * *"
+    },
+    "release": {
+      "tags": "v*-rc*"
+    },
+    "production": {
+      "enabled": false,
+      "urlVariable": "PROD_BASE_URL",
+      "environment": "production"
+    },
+    "health": {
+      "weekly": "0 2 * * 1",
+      "quarterly": "0 3 1 1,4,7,10 *"
+    }
+  },
+  "production": [
+    "rent-manage-ochre.vercel.app",
+    "<production-project>.supabase.co"
+  ]
+}

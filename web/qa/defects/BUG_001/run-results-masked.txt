@@ -1,0 +1,145 @@
+TC_039 runs, QA site, 2026-11-30 (Playwright JSON report)
+
+[chromium-375] unexpected 2026-11-30T15:00:44.850Z
+Error: expect(locator).toBeVisible() failed
+
+Locator: getByRole('heading', { name: 'Home', level: 1 })
+Expected: visible
+Timeout: 5000ms
+Error: element(s) not found
+
+Call log:
+  - Expect "toBeVisible" getByRole('heading', { name: 'Home', level: 1 }) with timeout 5000ms
+  - waiting for getByRole('heading', { name: 'Home', level: 1 })
+
+
+  45 |     await pageB.clock.fastForward('01:01:00');
+  46 |     await pageB.reload();
+
+[chromium-768] unexpected 2026-11-30T15:00:55.932Z
+Error: expect(locator).toBeVisible() failed
+
+Locator: getByRole('heading', { name: 'Home', level: 1 })
+Expected: visible
+Timeout: 5000ms
+Error: element(s) not found
+
+Call log:
+  - Expect "toBeVisible" getByRole('heading', { name: 'Home', level: 1 }) with timeout 5000ms
+  - waiting for getByRole('heading', { name: 'Home', level: 1 })
+
+
+  45 |     await pageB.clock.fastForward('01:01:00');
+  46 |     await pageB.reload();
+
+[chromium-1440] unexpected 2026-11-30T15:01:07.246Z
+Error: expect(locator).toBeVisible() failed
+
+Locator: getByRole('heading', { name: 'Home', level: 1 })
+Expected: visible
+Timeout: 5000ms
+Error: element(s) not found
+
+Call log:
+  - Expect "toBeVisible" getByRole('heading', { name: 'Home', level: 1 }) with timeout 5000ms
+  - waiting for getByRole('heading', { name: 'Home', level: 1 })
+
+
+  45 |     await pageB.clock.fastForward('01:01:00');
+  46 |     await pageB.reload();
+
+[firefox-375] unexpected 2026-11-30T15:01:18.003Z
+Error: expect(locator).toBeVisible() failed
+
+Locator: getByRole('heading', { name: 'Home', level: 1 })
+Expected: visible
+Timeout: 5000ms
+Error: element(s) not found
+
+Call log:
+  - Expect "toBeVisible" getByRole('heading', { name: 'Home', level: 1 }) with timeout 5000ms
+  - waiting for getByRole('heading', { name: 'Home', level: 1 })
+
+
+  45 |     await pageB.clock.fastForward('01:01:00');
+  46 |     await pageB.reload();
+
+[firefox-768] unexpected 2026-11-30T15:01:56.208Z
+Error: expect(locator).toBeVisible() failed
+
+Locator: getByRole('heading', { name: 'Home', level: 1 })
+Expected: visible
+Timeout: 5000ms
+Error: element(s) not found
+
+Call log:
+  - Expect "toBeVisible" getByRole('heading', { name: 'Home', level: 1 }) with timeout 5000ms
+  - waiting for getByRole('heading', { name: 'Home', level: 1 })
+
+
+  45 |     await pageB.clock.fastForward('01:01:00');
+  46 |     await pageB.reload();
+
+[firefox-1440] unexpected 2026-11-30T15:02:15.277Z
+Error: expect(locator).toBeVisible() failed
+
+Locator: getByRole('heading', { name: 'Home', level: 1 })
+Expected: visible
+Timeout: 5000ms
+Error: element(s) not found
+
+Call log:
+  - Expect "toBeVisible" getByRole('heading', { name: 'Home', level: 1 }) with timeout 5000ms
+  - waiting for getByRole('heading', { name: 'Home', level: 1 })
+
+
+  45 |     await pageB.clock.fastForward('01:01:00');
+  46 |     await pageB.reload();
+
+[webkit-375] unexpected 2026-11-30T15:02:34.474Z
+Error: browserType.launch: Target page, context or browser has been closed
+Browser logs:
+
+<launching> D:\pw-browsers\webkit-2370\Playwright.exe --inspector-pipe --disable-accelerated-compositing --headless --no-startup-window
+<launched> pid=25040
+Call log:
+  - <launching> D:\pw-browsers\webkit-2370\Playwright.exe --inspector-pipe --disable-accelerated-compositing --headless --no-startup-window
+  - <launched> pid=25040
+  - [pid=25040] <gracefully close start>
+  - [pid=25040] <kill>
+  - [pid=25040] <will force kill>
+  - [pid=25040] <process did exit: exitCode=3236495362, signal=null>
+  - [pid=25040] starting temporary directories cleanup
+  - [pid=25040] finished temporary directories cleanup
+
+[webkit-768] unexpected 2026-11-30T15:02:47.003Z
+Error: expect(locator).toBeVisible() failed
+
+Locator: getByRole('heading', { name: 'Home', level: 1 })
+Expected: visible
+Timeout: 5000ms
+Error: element(s) not found
+
+Call log:
+  - Expect "toBeVisible" getByRole('heading', { name: 'Home', level: 1 }) with timeout 5000ms
+  - waiting for getByRole('heading', { name: 'Home', level: 1 })
+
+
+  45 |     await pageB.clock.fastForward('01:01:00');
+  46 |     await pageB.reload();
+
+[webkit-1440] unexpected 2026-11-30T15:02:58.926Z
+Error: expect(locator).toBeVisible() failed
+
+Locator: getByRole('heading', { name: 'Home', level: 1 })
+Expected: visible
+Timeout: 5000ms
+Error: element(s) not found
+
+Call log:
+  - Expect "toBeVisible" getByRole('heading', { name: 'Home', level: 1 }) with timeout 5000ms
+  - waiting for getByRole('heading', { name: 'Home', level: 1 })
+
+
+  45 |     await pageB.clock.fastForward('01:01:00');
+  46 |     await pageB.reload();

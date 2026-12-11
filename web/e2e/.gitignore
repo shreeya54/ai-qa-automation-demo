@@ -1,0 +1,9 @@
+node_modules/
+.auth/
+.env
+report/
+test-results/
+.outside-before.json
+pw-browsers/
+blob-report/
+all-blob-reports/

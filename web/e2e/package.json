@@ -1,0 +1,31 @@
+{
+  "name": "e2e",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "smoke": "playwright test --grep @smoke --project=chromium",
+    "functional": "playwright test --grep @functional --project=chromium",
+    "regression": "playwright test --grep @regression",
+    "ui": "playwright test --grep @ui",
+    "compatibility": "playwright test --grep-invert \"@performance|@coverage|@api|@visual\"",
+    "accessibility": "playwright test --grep @accessibility",
+    "security": "playwright test --grep @security --project=chromium",
+    "api": "playwright test --grep @api --project=chromium",
+    "mobile": "playwright test --grep @mobile",
+    "system": "playwright test --grep @system --project=chromium",
+    "acceptance": "playwright test --grep @acceptance --project=chromium",
+    "performance": "playwright test --grep @performance --project=chromium --workers=1",
+    "coverage": "playwright test --grep @coverage --project=chromium",
+    "pr": "playwright test --project=chromium --project=phone",
+    "all": "playwright test",
+    "baselines": "playwright test --grep @visual --update-snapshots=missing",
+    "report": "playwright show-report report/html",
+    "watch": "playwright test --ui",
+    "headed": "playwright test --headed --workers=1 --project=chromium",
+    "debug": "playwright test --debug --project=chromium"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.1"
+  }
+}

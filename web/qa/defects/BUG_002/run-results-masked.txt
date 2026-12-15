@@ -1,0 +1,363 @@
+Page checks, local app + QA Supabase, 2026-12-01 15:43 (Playwright JSON report)
+
+[chromium] unexpected 2026-12-01T09:58:32.485Z
+Error: accessibility
+
+expect(received).toEqual(expected) // deep equality
+
+- Expected  - 1
++ Received  + 3
+
+- Array []
++ Array [
++   "color-contrast (serious): Elements must meet minimum color contrast ratio thresholds. .auth-switch (Element has insufficient color contrast of 4.39 (foreground color: #64748b, background color: #f4f6fa, font size: 11.3pt (15px), font weight: normal). Expected contrast ratio of 4.5:1). How to fix: https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
++ ]
+
+   at ..\support\checks.ts:66
+
+
+[firefox] unexpected 2026-12-01T09:59:30.142Z
+Error: accessibility
+
+expect(received).toEqual(expected) // deep equality
+
+- Expected  - 1
++ Received  + 3
+
+- Array []
++ Array [
++   "color-contrast (serious): Elements must meet minimum color contrast ratio thresholds. .auth-switch (Element has insufficient color contrast of 4.39 (foreground color: #64748b, background color: #f4f6fa, font size: 11.3pt (15px), font weight: normal). Expected contrast ratio of 4.5:1). How to fix: https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
++ ]
+
+   at ..\support\checks.ts:66
+
+
+[phone] unexpected 2026-12-01T10:01:02.609Z
+Error: accessibility
+
+expect(received).toEqual(expected) // deep equality
+
+- Expected  - 1
++ Received  + 3
+
+- Array []
++ Array [
++   "color-contrast (serious): Elements must meet minimum color contrast ratio thresholds. .auth-switch (Element has insufficient color contrast of 4.39 (foreground color: #64748b, background color: #f4f6fa, font size: 11.3pt (15px), font weight: normal). Expected contrast ratio of 4.5:1). How to fix: https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
++ ]
+
+   at ..\support\checks.ts:66
+
+
+[chromium] unexpected 2026-12-01T09:58:35.523Z
+Error: accessibility
+
+expect(received).toEqual(expected) // deep equality
+
+- Expected  - 1
++ Received  + 3
+
+- Array []
++ Array [
++   "color-contrast (serious): Elements must meet minimum color contrast ratio thresholds. .auth-switch (Element has insufficient color contrast of 4.39 (foreground color: #64748b, background color: #f4f6fa, font size: 11.3pt (15px), font weight: normal). Expected contrast ratio of 4.5:1). How to fix: https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
++ ]
+
+   at ..\support\checks.ts:66
+
+
+[firefox] unexpected 2026-12-01T09:59:32.603Z
+Error: accessibility
+
+expect(received).toEqual(expected) // deep equality
+
+- Expected  - 1
++ Received  + 3
+
+- Array []
++ Array [
++   "color-contrast (serious): Elements must meet minimum color contrast ratio thresholds. .auth-switch (Element has insufficient color contrast of 4.39 (foreground color: #64748b, background color: #f4f6fa, font size: 11.3pt (15px), font weight: normal). Expected contrast ratio of 4.5:1). How to fix: https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
++ ]
+
+   at ..\support\checks.ts:66
+
+
+[phone] unexpected 2026-12-01T10:01:01.579Z
+Error: accessibility
+
+expect(received).toEqual(expected) // deep equality
+
+- Expected  - 1
++ Received  + 3
+
+- Array []
++ Array [
++   "color-contrast (serious): Elements must meet minimum color contrast ratio thresholds. .auth-switch (Element has insufficient color contrast of 4.39 (foreground color: #64748b, background color: #f4f6fa, font size: 11.3pt (15px), font weight: normal). Expected contrast ratio of 4.5:1). How to fix: https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
++ ]
+
+   at ..\support\checks.ts:66
+
+
+[chromium] expected 2026-12-01T09:58:33.253Z
+
+
+[firefox] expected 2026-12-01T09:59:30.349Z
+
+
+[phone] expected 2026-12-01T10:01:03.815Z
+
+
+[chromium] unexpected 2026-12-01T09:58:43.649Z
+Error: accessibility
+
+expect(received).toEqual(expected) // deep equality
+
+- Expected  - 1
++ Received  + 3
+
+- Array []
++ Array [
++   "color-contrast (serious): Elements must meet minimum color contrast ratio thresholds. #home-subtitle (Element has insufficient color contrast of 4.39 (foreground color: #64748b, background color: #f4f6fa, font size: 11.3pt (15px), font weight: normal). Expected contrast ratio of 4.5:1). How to fix: https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
++ ]
+
+   at ..\support\checks.ts:66
+
+
+[firefox] unexpected 2026-12-01T09:59:45.808Z
+Error: accessibility
+
+expect(received).toEqual(expected) // deep equality
+
+- Expected  - 1
++ Received  + 3
+
+- Array []
++ Array [
++   "color-contrast (serious): Elements must meet minimum color contrast ratio thresholds. #home-subtitle (Element has insufficient color contrast of 4.39 (foreground color: #64748b, background color: #f4f6fa, font size: 11.3pt (15px), font weight: normal). Expected contrast ratio of 4.5:1). How to fix: https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
++ ]
+
+   at ..\support\checks.ts:66
+
+
+[phone] unexpected 2026-12-01T10:01:14.683Z
+Error: accessibility
+
+expect(received).toEqual(expected) // deep equality
+
+- Expected  - 1
++ Received  + 3
+
+- Array []
++ Array [
++   "color-contrast (serious): Elements must meet minimum color contrast ratio thresholds. #home-subtitle (Element has insufficient color contrast of 4.39 (foreground color: #64748b, background color: #f4f6fa, font size: 11.3pt (15px), font weight: normal). Expected contrast ratio of 4.5:1). How to fix: https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
++ ]
+
+   at ..\support\checks.ts:66
+
+
+[chromium] expected 2026-12-01T09:58:40.120Z
+
+
+[firefox] expected 2026-12-01T09:59:45.200Z
+
+
+[phone] expected 2026-12-01T10:01:08.856Z
+
+
+[chromium] unexpected 2026-12-01T09:58:49.788Z
+Error: accessibility
+
+expect(received).toEqual(expected) // deep equality
+
+- Expected  - 1
++ Received  + 3
+
+- Array []
++ Array [
++   "color-contrast (serious): Elements must meet minimum color contrast ratio thresholds. #add-building-rent-type-whole (Element has insufficient color contrast of 3.94 (foreground color: #64748b, background color: #e6eaf2, font size: 11.3pt (15px), font weight: normal). Expected contrast ratio of 4.5:1). How to fix: https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
++ ]
+
+   at ..\support\checks.ts:66
+
+
+[firefox] unexpected 2026-12-01T10:00:11.893Z
+Error: accessibility
+
+expect(received).toEqual(expected) // deep equality
+
+- Expected  - 1
++ Received  + 3
+
+- Array []
++ Array [
++   "color-contrast (serious): Elements must meet minimum color contrast ratio thresholds. #add-building-rent-type-whole (Element has insufficient color contrast of 3.94 (foreground color: #64748b, background color: #e6eaf2, font size: 11.3pt (15px), font weight: normal). Expected contrast ratio of 4.5:1). How to fix: https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
++ ]
+
+   at ..\support\checks.ts:66
+
+
+[phone] unexpected 2026-12-01T10:01:18.710Z
+Error: accessibility
+
+expect(received).toEqual(expected) // deep equality
+
+- Expected  - 1
++ Received  + 3
+
+- Array []
++ Array [
++   "color-contrast (serious): Elements must meet minimum color contrast ratio thresholds. #add-building-subtitle (Element has insufficient color contrast of 4.39 (foreground color: #64748b, background color: #f4f6fa, font size: 11.3pt (15px), font weight: normal). Expected contrast ratio of 4.5:1) | #add-building-rent-type-whole (Element has insufficient color contrast of 3.94 (foreground color: #64748b, background color: #e6eaf2, font size: 11.3pt (15px), font weight: normal). Expected contrast ratio of 4.5:1). How to fix: https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
++ ]
+
+   at ..\support\checks.ts:66
+
+
+[chromium] expected 2026-12-01T09:58:47.457Z
+
+
+[firefox] expected 2026-12-01T10:00:03.365Z
+
+
+[phone] expected 2026-12-01T10:01:14.663Z
+
+
+[chromium] unexpected 2026-12-01T09:58:56.203Z
+Error: accessibility
+
+expect(received).toEqual(expected) // deep equality
+
+- Expected  - 1
++ Received  + 3
+
+- Array []
++ Array [
++   "color-contrast (serious): Elements must meet minimum color contrast ratio thresholds. #add-tenant-rent-timing-before (Element has insufficient color contrast of 3.94 (foreground color: #64748b, background color: #e6eaf2, font size: 11.3pt (15px), font weight: normal). Expected contrast ratio of 4.5:1). How to fix: https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
++ ]
+
+   at ..\support\checks.ts:66
+
+
+[firefox] unexpected 2026-12-01T10:00:18.166Z
+Error: accessibility
+
+expect(received).toEqual(expected) // deep equality
+
+- Expected  - 1
++ Received  + 3
+
+- Array []
++ Array [
++   "color-contrast (serious): Elements must meet minimum color contrast ratio thresholds. #add-tenant-rent-timing-before (Element has insufficient color contrast of 3.94 (foreground color: #64748b, background color: #e6eaf2, font size: 11.3pt (15px), font weight: normal). Expected contrast ratio of 4.5:1). How to fix: https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
++ ]
+
+   at ..\support\checks.ts:66
+
+
+[phone] unexpected 2026-12-01T10:01:24.249Z
+Error: accessibility
+
+expect(received).toEqual(expected) // deep equality
+
+- Expected  - 1
++ Received  + 3
+
+- Array []
++ Array [
++   "color-contrast (serious): Elements must meet minimum color contrast ratio thresholds. #add-tenant-rent-timing-before (Element has insufficient color contrast of 3.94 (foreground color: #64748b, background color: #e6eaf2, font size: 11.3pt (15px), font weight: normal). Expected contrast ratio of 4.5:1). How to fix: https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
++ ]
+
+   at ..\support\checks.ts:66
+
+
+[chromium] unexpected 2026-12-01T09:59:02.351Z
+Error: accessibility
+
+expect(received).toEqual(expected) // deep equality
+
+- Expected  - 1
++ Received  + 3
+
+- Array []
++ Array [
++   "color-contrast (serious): Elements must meet minimum color contrast ratio thresholds. #home-subtitle (Element has insufficient color contrast of 4.39 (foreground color: #64748b, background color: #f4f6fa, font size: 11.3pt (15px), font weight: normal). Expected contrast ratio of 4.5:1). How to fix: https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
++ ]
+
+   at ..\support\checks.ts:66
+
+
+[firefox] unexpected 2026-12-01T10:00:26.197Z
+Error: accessibility
+
+expect(received).toEqual(expected) // deep equality
+
+- Expected  - 1
++ Received  + 3
+
+- Array []
++ Array [
++   "color-contrast (serious): Elements must meet minimum color contrast ratio thresholds. #home-subtitle (Element has insufficient color contrast of 4.39 (foreground color: #64748b, background color: #f4f6fa, font size: 11.3pt (15px), font weight: normal). Expected contrast ratio of 4.5:1). How to fix: https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
++ ]
+
+   at ..\support\checks.ts:66
+
+
+[phone] unexpected 2026-12-01T10:01:27.982Z
+Error: accessibility
+
+expect(received).toEqual(expected) // deep equality
+
+- Expected  - 1
++ Received  + 3
+
+- Array []
++ Array [
++   "color-contrast (serious): Elements must meet minimum color contrast ratio thresholds. #record-payment-who-paid-subtitle (Element has insufficient color contrast of 4.39 (foreground color: #64748b, background color: #f4f6fa, font size: 11.3pt (15px), font weight: normal). Expected contrast ratio of 4.5:1). How to fix: https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
++ ]
+
+   at ..\support\checks.ts:66
+
+
+[chromium] unexpected 2026-12-01T09:59:03.624Z
+Error: accessibility
+
+expect(received).toEqual(expected) // deep equality
+
+- Expected  - 1
++ Received  + 3
+
+- Array []
++ Array [
++   "color-contrast (serious): Elements must meet minimum color contrast ratio thresholds. #account-subtitle (Element has insufficient color contrast of 4.39 (foreground color: #64748b, background color: #f4f6fa, font size: 11.3pt (15px), font weight: normal). Expected contrast ratio of 4.5:1). How to fix: https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
++ ]
+
+   at ..\support\checks.ts:66
+
+
+[firefox] unexpected 2026-12-01T10:00:42.668Z
+Error: accessibility
+
+expect(received).toEqual(expected) // deep equality
+
+- Expected  - 1
++ Received  + 3
+
+- Array []
++ Array [
++   "color-contrast (serious): Elements must meet minimum color contrast ratio thresholds. #account-subtitle (Element has insufficient color contrast of 4.39 (foreground color: #64748b, background color: #f4f6fa, font size: 11.3pt (15px), font weight: normal). Expected contrast ratio of 4.5:1). How to fix: https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
++ ]
+
+   at ..\support\checks.ts:66
+
+
+[phone] unexpected 2026-12-01T10:01:32.021Z
+Error: accessibility
+
+expect(received).toEqual(expected) // deep equality
+
+- Expected  - 1
++ Received  + 3
+
+- Array []
++ Array [
++   "color-contrast (serious): Elements must meet minimum color contrast ratio thresholds. #account-subtitle (Element has insufficient color contrast of 4.39 (foreground color: #64748b, background color: #f4f6fa, font size: 11.3pt (15px), font weight: normal). Expected contrast ratio of 4.5:1). How to fix: https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
++ ]
+
+   at ..\support\checks.ts:66

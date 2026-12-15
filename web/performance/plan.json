@@ -1,0 +1,28 @@
+{
+  "url": "http://localhost:5199",
+  "agreedBy": "QA, 2026-12-15: up to 10 users",
+  "users": {
+    "normal": 5,
+    "max": 10,
+    "from": "a guess, to be confirmed by QA"
+  },
+  "wrongPercent": 1,
+  "slowerPercent": 20,
+  "rows": {
+    "normal": 10,
+    "volume": 200
+  },
+  "limitsFrom": "TO CONFIRM",
+  "requests": {
+    "Open Home": "TO CONFIRM",
+    "Open Buildings": "TO CONFIRM",
+    "Open Tenants": "TO CONFIRM",
+    "Open a tenant": "TO CONFIRM",
+    "Open the bill of a tenant": "TO CONFIRM",
+    "Open the payment form": "TO CONFIRM",
+    "Save a payment": "TO CONFIRM"
+  },
+  "minutes": {
+    "smoke": 1
+  }
+}

@@ -13,6 +13,7 @@
   <img src="https://img.shields.io/badge/web-Playwright-2DA44E?style=flat-square" alt="Web: Playwright">
   <img src="https://img.shields.io/badge/mobile-Maestro%20%C2%B7%20Appium-FB8500?style=flat-square" alt="Mobile: Maestro and Appium">
   <img src="https://img.shields.io/badge/API-OpenAPI%20%C2%B7%20Postman-0E8A8A?style=flat-square" alt="API: OpenAPI and Postman">
+  <img src="https://img.shields.io/badge/load-k6-7D64FF?style=flat-square" alt="Load: k6">
   <img src="https://img.shields.io/badge/CI-GitHub%20Actions-1F6FEB?style=flat-square" alt="CI: GitHub Actions">
   <img src="https://img.shields.io/badge/a11y-axe--core-8957E5?style=flat-square" alt="Accessibility: axe-core">
 </p>
@@ -22,7 +23,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/hero.svg" width="880" alt="From the requirements to the release report: 160 test cases written, 411 test runs, 17 bugs found, 101 tests proven to fail on a broken app.">
+  <img src="assets/hero.svg" width="880" alt="From the requirements to the release report: 160 test cases written, 411 test runs, 17 bugs found, 101 tests proven to fail on a broken app, 271 API checks on 60 endpoints, 552 answers timed in performance tests with up to 10 people.">
 </p>
 
 <p align="center">
@@ -35,7 +36,7 @@ You know the job. A PRD, a build and a deadline. Somebody reads the requirements
 
 These skills do that work inside an AI agent. The agent writes and runs. A person still approves the test cases, decides what is a bug and signs off the release.
 
-They test web apps with Playwright, and mobile apps (Android and iOS) with Maestro, using Appium for screens inside a web view and for real iPhones. They test the API behind the app too, from its Swagger file or Postman collection. This showcase has one of each: Rent Manage, a web app, and Rent Desk, a small Android practice app with bugs planted in it on purpose. Everything below was made by running the skills on them. The skills themselves are private; this repo holds what they made.
+They test web apps with Playwright, and mobile apps (Android and iOS) with Maestro, using Appium for screens inside a web view and for real iPhones. They test the API behind the app too, from its Swagger file or Postman collection, with k6 how it does when many people use it at the same time, and with Lighthouse how fast each page opens. This showcase has one of each: Rent Manage, a web app, and Rent Desk, a small Android practice app with bugs planted in it on purpose. Everything below was made by running the skills on them. The skills themselves are private; this repo holds what they made.
 
 ## See it run
 
@@ -60,7 +61,7 @@ https://github.com/user-attachments/assets/5ea8015b-a4c7-4798-9795-4ed767da0768
 | 3 | `web-e2e-author` | Automates the test cases in Playwright across browsers and widths, with accessibility checks | Web: [tests](web/e2e/) · [run report](web/reports/playwright-report.html) · [recording](web/recordings/whole-flow.webm) |
 | 4 | `mobile-flow-author` | Automates the test cases of a mobile app in Maestro, and in Appium for web views and real iPhones; checks every screen at large text and in landscape, start time, package security and crashes | Android: [Maestro flows](android/mobile/flows/) · [Appium tests](android/mobile/appium/) · [run report](android/reports/mobile-run-report.html) · [recording](android/recordings/whole-flow.webm) |
 | 5 | `api-spec-to-tests` | Tests every endpoint of an API from its Swagger file or Postman collection: right answers, wrong input, sign-in, other people's data and the money rules | Web: [API report](web/reports/api-report.html) · [tests](web/e2e/tests/api/) · [spec](web/qa/api/openapi.draft.yaml) · [Postman](web/qa/api/postman_collection.json) |
-| 6 | `perf-baseline` | Tests with k6 how the app does with many people: smoke, load, stress, spike, soak, breakpoint and volume. More than 1 person only after somebody agrees to the number. With Lighthouse it measures how fast each page opens on a phone, also behind the login | not in this showcase yet |
+| 6 | `perf-baseline` | Tests with k6 how the app does with many people: smoke, load, stress, spike, soak, breakpoint and volume. More than 1 person only after somebody agrees to the number. With Lighthouse it measures how fast each page opens on a phone, also behind the login | Web: [performance report](web/reports/performance-report.html) · [tests](web/performance/) |
 | 7 | `test-quality-gate` | Proves each test fails when the app is broken, runs it 5 times, blocks weak tests | Web: [gate](web/reports/test-quality-gate.html)<br>Android: [gate](android/reports/test-quality-gate.html) |
 | 8 | `failure-triage` | Sorts each failure into product bug, test problem or environment, with its evidence | Web: [triage](web/qa/defects/triage.html)<br>Android: [triage](android/qa/defects/triage.html) |
 | 9 | `defect-reporter` | Writes each bug with steps, expected vs actual, severity and evidence, and keeps the Excel bug report | Web: [bug report](web/qa/defects/Bug%20Report.xlsx) · [each bug](web/qa/defects/)<br>Android: [bug report](android/qa/defects/Bug%20Report.xlsx) · [each bug](android/qa/defects/) |
@@ -97,6 +98,26 @@ The gate breaks the app on purpose: nothing the user taps works, the server save
 
 Playwright sends the requests and Ajv compares each answer with the spec. The app had no API spec, so the skill wrote a draft for a developer to confirm. The Postman collection is for trying the API by hand.
 
+## Performance
+
+<p align="center">
+  <img src="assets/performance.png" width="880" alt="The performance report: a ring for the smoke, load and stress test, the key metrics, and how long people waited">
+</p>
+
+Three tests with k6: a smoke test with 1 person, a load test with 5 and a stress test with up to 10. They do what a landlord does: open the home page, the buildings and a tenant, read the bill, and sometimes save a payment, with the pauses a person makes. Each page sends the same requests as in the real app: the home page sends 75.
+
+Half of the answers came within 0.49 seconds, and 95 of 100 within 1.4 seconds. The slowest took 30 seconds. The load test did not pass: 4 of its 149 answers were errors. The stress test passed, but 8 of its 390 answers took 9 to 19 seconds. Both wait for triage. 5 people on a normal day is a guess, and nobody has set a speed limit yet, so the speed is measured and not judged.
+
+### How fast each page opens
+
+<p align="center">
+  <img src="assets/page-speed.png" width="880" alt="The page speed part of the performance report: the summary, the score of each page and the wait for the main content">
+</p>
+
+Lighthouse opened 17 pages 63 times, as a person on a phone with a slow connection, 14 of the pages behind the login. QA's limits are a score of at least 80 and the main content in less than 3 seconds. 16 pages are inside them, 14 with a score of 97 or more, and one is too slow.
+
+Each page is opened at least 3 times, and the middle value counts. When the computer was busy, the run was done again, whatever its result was. The phone and the connection are simulated, so the seconds are an estimate.
+
 ## CI/CD
 
 <p align="center">
@@ -119,11 +140,13 @@ Playwright sends the requests and Ajv compares each answer with the spec. The ap
 | Tests proven to fail on a broken app | **86** | **15** |
 | CI workflows | **7** | **7** |
 
-And for the API of Rent Manage:
+And for the API and the speed of Rent Manage:
 
 | | |
 |---|---|
 | **271** API checks on 60 endpoints | **51** of them on the private data of a landlord |
+| **3** performance tests with up to 10 people | **552** answers timed |
+| **17** pages measured with Lighthouse | **63** times opened, as on a phone |
 
 Modules tested on the web: accounts (sign up, log in, password reset, log out), buildings, tenants, billing and invoices, and payments. On Android: sign in and sign out, invoices and payment, profile, help, and the app itself (start time and package security). Six of the ten Android bugs were planted in the practice app; the other four were not. Not tested: iOS and real phones.
 
@@ -149,8 +172,9 @@ ai-qa-automation-demo/
 │   │   ├── pages/, support/     page objects, checks, test data and sign-in
 │   │   ├── api/, gateway.mjs    the spec the API tests read, and one local address for the app and its API
 │   │   └── playwright.config.ts browsers and sizes
+│   ├── performance/             the performance tests: what people do (flows.js), how many (plan.json), the k6 runner, and the pages for Lighthouse (pages.mjs)
 │   ├── .github/workflows/       the 7 CI workflows
-│   ├── reports/                 playwright-report.html, api-report.html, test-quality-gate.html, ci-cd-report.html
+│   ├── reports/                 playwright-report.html, api-report.html, performance-report.html, test-quality-gate.html, ci-cd-report.html
 │   └── recordings/              whole-flow.webm, the whole web app in 1 minute
 └── android/                     Rent Desk, the Android practice app for tenants
     ├── qa/                      the same files as for the web: context, plan and cases, bugs, CI, report

@@ -6,12 +6,13 @@
 
 <p align="center">
   <em>A demo project: AI agents test Rent Manage, a web app, and Rent Desk, an Android app, from the requirements to the release report.</em><br>
-  <sub>Nine QA skills for web and mobile apps. They test like a QA engineer, and stop where a person decides.</sub>
+  <sub>Eleven QA skills for web apps, mobile apps, APIs and load. They test like a QA engineer, and stop where a person decides.</sub>
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/web-Playwright-2DA44E?style=flat-square" alt="Web: Playwright">
   <img src="https://img.shields.io/badge/mobile-Maestro%20%C2%B7%20Appium-FB8500?style=flat-square" alt="Mobile: Maestro and Appium">
+  <img src="https://img.shields.io/badge/API-OpenAPI%20%C2%B7%20Postman-0E8A8A?style=flat-square" alt="API: OpenAPI and Postman">
   <img src="https://img.shields.io/badge/CI-GitHub%20Actions-1F6FEB?style=flat-square" alt="CI: GitHub Actions">
   <img src="https://img.shields.io/badge/a11y-axe--core-8957E5?style=flat-square" alt="Accessibility: axe-core">
 </p>
@@ -34,7 +35,7 @@ You know the job. A PRD, a build and a deadline. Somebody reads the requirements
 
 These skills do that work inside an AI agent. The agent writes and runs. A person still approves the test cases, decides what is a bug and signs off the release.
 
-They test web apps with Playwright, and mobile apps (Android and iOS) with Maestro, using Appium for screens inside a web view and for real iPhones. This showcase has one of each: Rent Manage, a web app, and Rent Desk, a small Android practice app with bugs planted in it on purpose. Everything below was made by running the skills on them. The skills themselves are private; this repo holds what they made.
+They test web apps with Playwright, and mobile apps (Android and iOS) with Maestro, using Appium for screens inside a web view and for real iPhones. They test the API behind the app too, from its Swagger file or Postman collection. This showcase has one of each: Rent Manage, a web app, and Rent Desk, a small Android practice app with bugs planted in it on purpose. Everything below was made by running the skills on them. The skills themselves are private; this repo holds what they made.
 
 ## See it run
 
@@ -46,10 +47,10 @@ https://github.com/user-attachments/assets/5ea8015b-a4c7-4798-9795-4ed767da0768
 
 **Android.** The whole Android app, run by Maestro on an emulator, fast forwarded to 42 seconds. It shows 24 test cases, each with its number on top: sign in, invoices and a payment, profile, help, sign out, and every screen at large text and on a small phone. The password field is covered: the app shows the password as plain text, which is one of the bugs found.
 
-## The nine skills
+## The eleven skills
 
 <p align="center">
-  <img src="assets/skills-flow.svg" width="880" alt="The nine skills in order, and where a person decides">
+  <img src="assets/skills-flow.svg" width="880" alt="The eleven skills in order, and where a person decides">
 </p>
 
 | # | Skill | What it does | What it made |
@@ -58,11 +59,13 @@ https://github.com/user-attachments/assets/5ea8015b-a4c7-4798-9795-4ed767da0768
 | 2 | `spec-to-tests` | Reviews the requirements against the build, raises gaps, writes the test plan and test cases | Web: [test plan](web/qa/test-design/login/Test%20Plan.xlsx) · [test cases](web/qa/test-design/login/Test%20Cases.xlsx)<br>Android: [test plan](android/qa/test-design/rent-desk-mobile/Test%20Plan.xlsx) · [test cases](android/qa/test-design/rent-desk-mobile/Test%20Cases.xlsx) |
 | 3 | `web-e2e-author` | Automates the test cases in Playwright across browsers and widths, with accessibility checks | Web: [tests](web/e2e/) · [run report](web/reports/playwright-report.html) · [recording](web/recordings/whole-flow.webm) |
 | 4 | `mobile-flow-author` | Automates the test cases of a mobile app in Maestro, and in Appium for web views and real iPhones; checks every screen at large text and in landscape, start time, package security and crashes | Android: [Maestro flows](android/mobile/flows/) · [Appium tests](android/mobile/appium/) · [run report](android/reports/mobile-run-report.html) · [recording](android/recordings/whole-flow.webm) |
-| 5 | `test-quality-gate` | Proves each test fails when the app is broken, runs it 5 times, blocks weak tests | Web: [gate](web/reports/test-quality-gate.html)<br>Android: [gate](android/reports/test-quality-gate.html) |
-| 6 | `failure-triage` | Sorts each failure into product bug, test problem or environment, with its evidence | Web: [triage](web/qa/defects/triage.html)<br>Android: [triage](android/qa/defects/triage.html) |
-| 7 | `defect-reporter` | Writes each bug with steps, expected vs actual, severity and evidence, and keeps the Excel bug report | Web: [bug report](web/qa/defects/Bug%20Report.xlsx) · [each bug](web/qa/defects/)<br>Android: [bug report](android/qa/defects/Bug%20Report.xlsx) · [each bug](android/qa/defects/) |
-| 8 | `ci-pipeline` | Runs the tests on every pull request, after a deploy, nightly and at release, each with a gate | Web: [workflows](web/.github/workflows/) · [CI/CD report](web/reports/ci-cd-report.html)<br>Android: [workflows](android/.github/workflows/) · [CI/CD report](android/reports/ci-cd-report.html) |
-| 9 | `qa-run-report` | Collects the plan, cases, results and bugs into one workbook for the client | Web: [QA Report.xlsx](web/qa/report/QA%20Report.xlsx)<br>Android: [QA Report.xlsx](android/qa/report/QA%20Report.xlsx) |
+| 5 | `api-spec-to-tests` | Tests every endpoint of an API from its Swagger file or Postman collection: right answers, wrong input, sign-in, other people's data and the money rules | Web: [API report](web/reports/api-report.html) · [tests](web/e2e/tests/api/) · [spec](web/qa/api/openapi.draft.yaml) · [Postman](web/qa/api/postman_collection.json) |
+| 6 | `perf-baseline` | Tests with k6 how the app does with many people: smoke, load, stress, spike, soak, breakpoint and volume. More than 1 person only after somebody agrees to the number. With Lighthouse it measures how fast each page opens on a phone, also behind the login | not in this showcase yet |
+| 7 | `test-quality-gate` | Proves each test fails when the app is broken, runs it 5 times, blocks weak tests | Web: [gate](web/reports/test-quality-gate.html)<br>Android: [gate](android/reports/test-quality-gate.html) |
+| 8 | `failure-triage` | Sorts each failure into product bug, test problem or environment, with its evidence | Web: [triage](web/qa/defects/triage.html)<br>Android: [triage](android/qa/defects/triage.html) |
+| 9 | `defect-reporter` | Writes each bug with steps, expected vs actual, severity and evidence, and keeps the Excel bug report | Web: [bug report](web/qa/defects/Bug%20Report.xlsx) · [each bug](web/qa/defects/)<br>Android: [bug report](android/qa/defects/Bug%20Report.xlsx) · [each bug](android/qa/defects/) |
+| 10 | `ci-pipeline` | Runs the tests on every pull request, after a deploy, nightly and at release, each with a gate | Web: [workflows](web/.github/workflows/) · [CI/CD report](web/reports/ci-cd-report.html)<br>Android: [workflows](android/.github/workflows/) · [CI/CD report](android/reports/ci-cd-report.html) |
+| 11 | `qa-run-report` | Collects the plan, cases, results and bugs into one workbook for the client | Web: [QA Report.xlsx](web/qa/report/QA%20Report.xlsx)<br>Android: [QA Report.xlsx](android/qa/report/QA%20Report.xlsx) |
 
 ## Why each test failed
 
@@ -83,6 +86,16 @@ https://github.com/user-attachments/assets/5ea8015b-a4c7-4798-9795-4ed767da0768
 The gate breaks the app on purpose: nothing the user taps works, the server saves nothing, the page is empty. A good test fails. 86 of 101 tests did, and then passed 5 runs in a row. 10 fail every run because they catch confirmed bugs. 3 flaky and 2 weak tests are named, to fix.
 
 **Android.** Every Maestro test ran 5 more times, and once with its check broken on purpose. 15 of 21 tests passed every time and caught the broken check. 6 fail every time because they catch bugs in the app. The two Appium tests were checked the same way: one passed 5 of 5 times and caught the broken check, the other fails every time because of a bug in the app.
+
+## Every endpoint of the API
+
+<p align="center">
+  <img src="assets/api.png" width="880" alt="The API report at a glance: what was checked on 60 endpoints, and how many checks passed">
+</p>
+
+271 checks on 60 endpoints: 245 passed, 9 failed and wait for triage, 2 were flaky, and 15 were not checked, each with the reason. Every endpoint gets a right request, wrong input, values on the limit and a request from somebody who is not signed in. 51 checks try to read, change, remove or add to the data of another landlord, and 14 check invoices, payments and deposits.
+
+Playwright sends the requests and Ajv compares each answer with the spec. The app had no API spec, so the skill wrote a draft for a developer to confirm. The Postman collection is for trying the API by hand.
 
 ## CI/CD
 
@@ -106,6 +119,12 @@ The gate breaks the app on purpose: nothing the user taps works, the server save
 | Tests proven to fail on a broken app | **86** | **15** |
 | CI workflows | **7** | **7** |
 
+And for the API of Rent Manage:
+
+| | |
+|---|---|
+| **271** API checks on 60 endpoints | **51** of them on the private data of a landlord |
+
 Modules tested on the web: accounts (sign up, log in, password reset, log out), buildings, tenants, billing and invoices, and payments. On Android: sign in and sign out, invoices and payment, profile, help, and the app itself (start time and package security). Six of the ten Android bugs were planted in the practice app; the other four were not. Not tested: iOS and real phones.
 
 ## What is in this repo
@@ -119,15 +138,19 @@ ai-qa-automation-demo/
 │   │   ├── context.md           the project file: stack, browsers, sizes, environments, roles
 │   │   ├── test-design/login/   Test Plan.xlsx and Test Cases.xlsx
 │   │   ├── defects/             Bug Report.xlsx, triage.html, and BUG_001 to BUG_007 with their evidence
+│   │   ├── api/                 the API spec (draft) and the Postman collection
 │   │   ├── ci/                  ci.json, the settings the workflows are written from
 │   │   └── report/              QA Report.xlsx, the summary for the client
 │   ├── e2e/                     the Playwright tests
 │   │   ├── tests/login/         accounts, buildings, tenants, billing, payments, and the acceptance tests
 │   │   ├── tests/every-page/    every page on every size: opens, fits, accessible, refused to others
+│   │   ├── tests/every-endpoint/ every endpoint: right answers, wrong input, limits, not signed in
+│   │   ├── tests/api/           private data, invoices, payments and deposits, through the API
 │   │   ├── pages/, support/     page objects, checks, test data and sign-in
+│   │   ├── api/, gateway.mjs    the spec the API tests read, and one local address for the app and its API
 │   │   └── playwright.config.ts browsers and sizes
 │   ├── .github/workflows/       the 7 CI workflows
-│   ├── reports/                 playwright-report.html, test-quality-gate.html, ci-cd-report.html
+│   ├── reports/                 playwright-report.html, api-report.html, test-quality-gate.html, ci-cd-report.html
 │   └── recordings/              whole-flow.webm, the whole web app in 1 minute
 └── android/                     Rent Desk, the Android practice app for tenants
     ├── qa/                      the same files as for the web: context, plan and cases, bugs, CI, report

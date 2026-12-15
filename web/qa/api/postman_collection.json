@@ -1,0 +1,2780 @@
+{
+  "info": {
+    "name": "Rent Manage API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Made from the API spec by the api-spec-to-tests skill, for trying the API by hand. Fill in baseUrl and token under Variables; do not save a real token in a shared collection."
+  },
+  "item": [
+    {
+      "name": "landlords",
+      "item": [
+        {
+          "name": "GET /landlords · Read the landlord: name and phone",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('answers 200, as the spec says', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "A landlord gets only their own rows; signed out the list is empty (Q5).\n\nAnswers: 200 The rows this person may see; 400 Wrong input; 401 Not signed in",
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/landlords",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "landlords"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "PATCH /landlords · Change the landlord: name and phone",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('answers 200, as the spec says', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Only your own rows. Otherwise nothing changes and the list is empty (Q5).\n\nAnswers: 200 The rows that changed; 400 Wrong input; 401 Not signed in; 403 A row of another landlord; 409 It clashes with a row that is there, or another row still needs it",
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/landlords",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "landlords"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "\"QA body\"",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "buildings",
+      "item": [
+        {
+          "name": "GET /buildings · Read buildings",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('answers 200, as the spec says', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "A landlord gets only their own rows; signed out the list is empty (Q5).\n\nAnswers: 200 The rows this person may see; 400 Wrong input; 401 Not signed in",
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/buildings",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "buildings"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "POST /buildings · Add buildings",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('answers 201, as the spec says', () => pm.expect(pm.response.code).to.be.oneOf([201]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "A building has a name (R3, and the form needs one).\n\nAnswers: 201 The new row; 400 Wrong input; 401 Not signed in; 403 A row of another landlord; 409 It clashes with a row that is there, or another row still needs it",
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/buildings",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "buildings"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"QA name\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PATCH /buildings · Change buildings",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('answers 200, as the spec says', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Only your own rows. Otherwise nothing changes and the list is empty (Q5).\n\nAnswers: 200 The rows that changed; 400 Wrong input; 401 Not signed in; 403 A row of another landlord; 409 It clashes with a row that is there, or another row still needs it",
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/buildings",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "buildings"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "\"QA body\"",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "DELETE /buildings · Remove buildings",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('answers 200, as the spec says', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "description": "Only your own rows. Otherwise nothing is removed and the list is empty (Q5).\n\nAnswers: 200 The rows that were removed; 400 Wrong input; 401 Not signed in; 403 A row of another landlord; 409 It clashes with a row that is there, or another row still needs it",
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/buildings",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "buildings"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "units",
+      "item": [
+        {
+          "name": "GET /units · Read units of a building",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('answers 200, as the spec says', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "A landlord gets only their own rows; signed out the list is empty (Q5).\n\nAnswers: 200 The rows this person may see; 400 Wrong input; 401 Not signed in",
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/units",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "units"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "POST /units · Add units of a building",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('answers 201, as the spec says', () => pm.expect(pm.response.code).to.be.oneOf([201]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Each unit has a name (R4).\n\nAnswers: 201 The new row; 400 Wrong input; 401 Not signed in; 403 A row of another landlord; 409 It clashes with a row that is there, or another row still needs it",
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/units",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "units"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"building_id\": \"58479850-c8ab-40aa-9f4b-4924bd203f37\",\n  \"name\": \"QA name\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PATCH /units · Change units of a building",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('answers 200, as the spec says', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Only your own rows. Otherwise nothing changes and the list is empty (Q5).\n\nAnswers: 200 The rows that changed; 400 Wrong input; 401 Not signed in; 403 A row of another landlord; 409 It clashes with a row that is there, or another row still needs it",
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/units",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "units"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "\"QA body\"",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "DELETE /units · Remove units of a building",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('answers 200, as the spec says', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "description": "Only your own rows. Otherwise nothing is removed and the list is empty (Q5).\n\nAnswers: 200 The rows that were removed; 400 Wrong input; 401 Not signed in; 403 A row of another landlord; 409 It clashes with a row that is there, or another row still needs it",
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/units",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "units"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "unit_rents",
+      "item": [
+        {
+          "name": "GET /unit_rents · Read rents of a unit, in paisa",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('answers 200, as the spec says', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "A landlord gets only their own rows; signed out the list is empty (Q5).\n\nAnswers: 200 The rows this person may see; 400 Wrong input; 401 Not signed in",
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/unit_rents",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "unit_rents"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "POST /unit_rents · Add rents of a unit, in paisa",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('answers 201, as the spec says', () => pm.expect(pm.response.code).to.be.oneOf([201]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Each unit has its own rent (R4); the form takes amounts above 0 only.\n\nAnswers: 201 The new row; 400 Wrong input; 401 Not signed in; 403 A row of another landlord; 409 It clashes with a row that is there, or another row still needs it",
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/unit_rents",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "unit_rents"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"unit_id\": \"b0730dfe-13a7-4c3e-8473-494903a1fcc3\",\n  \"amount\": 1,\n  \"starts_from\": 208301\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PATCH /unit_rents · Change rents of a unit, in paisa",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('answers 200, as the spec says', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Only your own rows. Otherwise nothing changes and the list is empty (Q5).\n\nAnswers: 200 The rows that changed; 400 Wrong input; 401 Not signed in; 403 A row of another landlord; 409 It clashes with a row that is there, or another row still needs it",
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/unit_rents",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "unit_rents"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "\"QA body\"",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "DELETE /unit_rents · Remove rents of a unit, in paisa",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('answers 200, as the spec says', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "description": "Only your own rows. Otherwise nothing is removed and the list is empty (Q5).\n\nAnswers: 200 The rows that were removed; 400 Wrong input; 401 Not signed in; 403 A row of another landlord; 409 It clashes with a row that is there, or another row still needs it",
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/unit_rents",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "unit_rents"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "tenants",
+      "item": [
+        {
+          "name": "GET /tenants · Read tenants",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('answers 200, as the spec says', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "A landlord gets only their own rows; signed out the list is empty (Q5).\n\nAnswers: 200 The rows this person may see; 400 Wrong input; 401 Not signed in",
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/tenants",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "tenants"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "POST /tenants · Add tenants",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('answers 201, as the spec says', () => pm.expect(pm.response.code).to.be.oneOf([201]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "A tenant has a name (R7), pays before or after the month (R9), and has a billing day (R8) from 1 to 28.\n\nAnswers: 201 The new row; 400 Wrong input; 401 Not signed in; 403 A row of another landlord; 409 It clashes with a row that is there, or another row still needs it",
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/tenants",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "tenants"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"building_id\": \"e05309ca-acc0-4db5-bfd2-03ef60e1fc38\",\n  \"name\": \"QA name\",\n  \"rent_timing\": \"before\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PATCH /tenants · Change tenants",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('answers 200, as the spec says', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Only your own rows. Otherwise nothing changes and the list is empty (Q5).\n\nAnswers: 200 The rows that changed; 400 Wrong input; 401 Not signed in; 403 A row of another landlord; 409 It clashes with a row that is there, or another row still needs it",
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/tenants",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "tenants"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "\"QA body\"",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "DELETE /tenants · Remove tenants",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('answers 200, as the spec says', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "description": "Only your own rows. Otherwise nothing is removed and the list is empty (Q5).\n\nAnswers: 200 The rows that were removed; 400 Wrong input; 401 Not signed in; 403 A row of another landlord; 409 It clashes with a row that is there, or another row still needs it",
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/tenants",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "tenants"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "tenant_units",
+      "item": [
+        {
+          "name": "GET /tenant_units · Read which tenant has which unit, from when to when",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('answers 200, as the spec says', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "A landlord gets only their own rows; signed out the list is empty (Q5).\n\nAnswers: 200 The rows this person may see; 400 Wrong input; 401 Not signed in",
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/tenant_units",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "tenant_units"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "POST /tenant_units · Add which tenant has which unit, from when to when",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('answers 201, as the spec says', () => pm.expect(pm.response.code).to.be.oneOf([201]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "A unit has one open stay at a time.\n\nAnswers: 201 The new row; 400 Wrong input; 401 Not signed in; 403 A row of another landlord; 409 It clashes with a row that is there, or another row still needs it",
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/tenant_units",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "tenant_units"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tenant_id\": \"4de143b1-7914-4050-acc3-53bad48e671a\",\n  \"unit_id\": \"8d04219b-710d-4387-b009-34968cb67fe0\",\n  \"start_date\": \"2026-12-01\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PATCH /tenant_units · Change which tenant has which unit, from when to when",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('answers 200, as the spec says', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Only your own rows. Otherwise nothing changes and the list is empty (Q5).\n\nAnswers: 200 The rows that changed; 400 Wrong input; 401 Not signed in; 403 A row of another landlord; 409 It clashes with a row that is there, or another row still needs it",
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/tenant_units",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "tenant_units"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "\"QA body\"",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "DELETE /tenant_units · Remove which tenant has which unit, from when to when",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('answers 200, as the spec says', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "description": "Only your own rows. Otherwise nothing is removed and the list is empty (Q5).\n\nAnswers: 200 The rows that were removed; 400 Wrong input; 401 Not signed in; 403 A row of another landlord; 409 It clashes with a row that is there, or another row still needs it",
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/tenant_units",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "tenant_units"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "charges",
+      "item": [
+        {
+          "name": "GET /charges · Read charges of a building",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('answers 200, as the spec says', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "A landlord gets only their own rows; signed out the list is empty (Q5).\n\nAnswers: 200 The rows this person may see; 400 Wrong input; 401 Not signed in",
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/charges",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "charges"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "POST /charges · Add charges of a building",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('answers 201, as the spec says', () => pm.expect(pm.response.code).to.be.oneOf([201]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Fixed or by meter (R15); the form takes amounts above 0 only.\n\nAnswers: 201 The new row; 400 Wrong input; 401 Not signed in; 403 A row of another landlord; 409 It clashes with a row that is there, or another row still needs it",
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/charges",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "charges"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"building_id\": \"8e2f1b85-3fd0-4d10-87c7-7455fe8fb301\",\n  \"name\": \"QA name\",\n  \"kind\": \"fixed\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PATCH /charges · Change charges of a building",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('answers 200, as the spec says', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Only your own rows. Otherwise nothing changes and the list is empty (Q5).\n\nAnswers: 200 The rows that changed; 400 Wrong input; 401 Not signed in; 403 A row of another landlord; 409 It clashes with a row that is there, or another row still needs it",
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/charges",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "charges"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "\"QA body\"",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "DELETE /charges · Remove charges of a building",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('answers 200, as the spec says', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "description": "Only your own rows. Otherwise nothing is removed and the list is empty (Q5).\n\nAnswers: 200 The rows that were removed; 400 Wrong input; 401 Not signed in; 403 A row of another landlord; 409 It clashes with a row that is there, or another row still needs it",
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/charges",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "charges"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "unit_charges",
+      "item": [
+        {
+          "name": "GET /unit_charges · Read charges with their own amount for one unit",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('answers 200, as the spec says', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "A landlord gets only their own rows; signed out the list is empty (Q5).\n\nAnswers: 200 The rows this person may see; 400 Wrong input; 401 Not signed in",
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/unit_charges",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "unit_charges"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "POST /unit_charges · Add charges with their own amount for one unit",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('answers 201, as the spec says', () => pm.expect(pm.response.code).to.be.oneOf([201]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "A unit amount goes before the building amount (R14).\n\nAnswers: 201 The new row; 400 Wrong input; 401 Not signed in; 403 A row of another landlord; 409 It clashes with a row that is there, or another row still needs it",
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/unit_charges",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "unit_charges"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"unit_id\": \"09f2d2c5-9b5f-4fec-a8ef-f7ae9c35ec8c\",\n  \"charge_id\": \"c8082b72-fbcc-4ff1-9168-8413b1d6e242\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PATCH /unit_charges · Change charges with their own amount for one unit",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('answers 200, as the spec says', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Only your own rows. Otherwise nothing changes and the list is empty (Q5).\n\nAnswers: 200 The rows that changed; 400 Wrong input; 401 Not signed in; 403 A row of another landlord; 409 It clashes with a row that is there, or another row still needs it",
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/unit_charges",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "unit_charges"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "\"QA body\"",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "DELETE /unit_charges · Remove charges with their own amount for one unit",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('answers 200, as the spec says', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "description": "Only your own rows. Otherwise nothing is removed and the list is empty (Q5).\n\nAnswers: 200 The rows that were removed; 400 Wrong input; 401 Not signed in; 403 A row of another landlord; 409 It clashes with a row that is there, or another row still needs it",
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/unit_charges",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "unit_charges"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "meter_readings",
+      "item": [
+        {
+          "name": "GET /meter_readings · Read meter readings",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('answers 200, as the spec says', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "A landlord gets only their own rows; signed out the list is empty (Q5).\n\nAnswers: 200 The rows this person may see; 400 Wrong input; 401 Not signed in",
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/meter_readings",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "meter_readings"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "POST /meter_readings · Add meter readings",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('answers 201, as the spec says', () => pm.expect(pm.response.code).to.be.oneOf([201]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "One reading for each unit, charge and month (R17).\n\nAnswers: 201 The new row; 400 Wrong input; 401 Not signed in; 403 A row of another landlord; 409 It clashes with a row that is there, or another row still needs it",
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/meter_readings",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "meter_readings"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"unit_id\": \"29a144dc-5cbe-48be-94dd-f1448b48a1b5\",\n  \"charge_id\": \"a20657f0-763e-47a5-bd32-3b45fb185822\",\n  \"month\": 208306\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PATCH /meter_readings · Change meter readings",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('answers 200, as the spec says', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Only your own rows. Otherwise nothing changes and the list is empty (Q5).\n\nAnswers: 200 The rows that changed; 400 Wrong input; 401 Not signed in; 403 A row of another landlord; 409 It clashes with a row that is there, or another row still needs it",
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/meter_readings",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "meter_readings"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "\"QA body\"",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "DELETE /meter_readings · Remove meter readings",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('answers 200, as the spec says', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "description": "Only your own rows. Otherwise nothing is removed and the list is empty (Q5).\n\nAnswers: 200 The rows that were removed; 400 Wrong input; 401 Not signed in; 403 A row of another landlord; 409 It clashes with a row that is there, or another row still needs it",
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/meter_readings",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "meter_readings"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "billing_rounds",
+      "item": [
+        {
+          "name": "GET /billing_rounds · Read billing rounds of a building",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('answers 200, as the spec says', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "A landlord gets only their own rows; signed out the list is empty (Q5).\n\nAnswers: 200 The rows this person may see; 400 Wrong input; 401 Not signed in",
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/billing_rounds",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "billing_rounds"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "POST /billing_rounds · Add billing rounds of a building",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('answers 201, as the spec says', () => pm.expect(pm.response.code).to.be.oneOf([201]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "One round for each building and month (R23).\n\nAnswers: 201 The new row; 400 Wrong input; 401 Not signed in; 403 A row of another landlord; 409 It clashes with a row that is there, or another row still needs it",
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/billing_rounds",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "billing_rounds"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"building_id\": \"4d89b918-9afb-4ad2-89ed-3d8a91128591\",\n  \"month\": 208306\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PATCH /billing_rounds · Change billing rounds of a building",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('answers 200, as the spec says', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Only your own rows. Otherwise nothing changes and the list is empty (Q5).\n\nAnswers: 200 The rows that changed; 400 Wrong input; 401 Not signed in; 403 A row of another landlord; 409 It clashes with a row that is there, or another row still needs it",
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/billing_rounds",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "billing_rounds"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "\"QA body\"",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "DELETE /billing_rounds · Remove billing rounds of a building",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('answers 200, as the spec says', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "description": "Only your own rows. Otherwise nothing is removed and the list is empty (Q5).\n\nAnswers: 200 The rows that were removed; 400 Wrong input; 401 Not signed in; 403 A row of another landlord; 409 It clashes with a row that is there, or another row still needs it",
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/billing_rounds",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "billing_rounds"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "invoices",
+      "item": [
+        {
+          "name": "GET /invoices · Read invoices",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('answers 200, as the spec says', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "A landlord gets only their own rows; signed out the list is empty (Q5).\n\nAnswers: 200 The rows this person may see; 400 Wrong input; 401 Not signed in",
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/invoices",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "invoices"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "PATCH /invoices · Change invoices",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('answers 200, as the spec says', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Only your own rows. Otherwise nothing changes and the list is empty (Q5).\n\nAnswers: 200 The rows that changed; 400 Wrong input; 401 Not signed in; 403 A row of another landlord; 409 It clashes with a row that is there, or another row still needs it",
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/invoices",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "invoices"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "\"QA body\"",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "DELETE /invoices · Remove invoices",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('answers 200, as the spec says', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "description": "Only your own rows. Otherwise nothing is removed and the list is empty (Q5).\n\nAnswers: 200 The rows that were removed; 400 Wrong input; 401 Not signed in; 403 A row of another landlord; 409 It clashes with a row that is there, or another row still needs it",
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/invoices",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "invoices"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "invoice_lines",
+      "item": [
+        {
+          "name": "GET /invoice_lines · Read lines of the invoices",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('answers 200, as the spec says', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "A landlord gets only their own rows; signed out the list is empty (Q5).\n\nAnswers: 200 The rows this person may see; 400 Wrong input; 401 Not signed in",
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/invoice_lines",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "invoice_lines"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "PATCH /invoice_lines · Change lines of the invoices",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('answers 200, as the spec says', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Only your own rows. Otherwise nothing changes and the list is empty (Q5).\n\nAnswers: 200 The rows that changed; 400 Wrong input; 401 Not signed in; 403 A row of another landlord; 409 It clashes with a row that is there, or another row still needs it",
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/invoice_lines",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "invoice_lines"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "\"QA body\"",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "DELETE /invoice_lines · Remove lines of the invoices",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('answers 200, as the spec says', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "description": "Only your own rows. Otherwise nothing is removed and the list is empty (Q5).\n\nAnswers: 200 The rows that were removed; 400 Wrong input; 401 Not signed in; 403 A row of another landlord; 409 It clashes with a row that is there, or another row still needs it",
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/invoice_lines",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "invoice_lines"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "payments",
+      "item": [
+        {
+          "name": "GET /payments · Read payments",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('answers 200, as the spec says', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "A landlord gets only their own rows; signed out the list is empty (Q5).\n\nAnswers: 200 The rows this person may see; 400 Wrong input; 401 Not signed in",
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/payments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "payments"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "POST /payments · Add a payment by itself, past the check of the money",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": []
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Not meant to work: money is saved by a database function that checks that the amounts add up (docs/tech-stack.md, section 2).\n\nAnswers: 400 Wrong input; 401 Not signed in; 403 A row of another landlord; 409 It clashes with a row that is there, or another row still needs it",
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/payments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "payments"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "\"QA body\"",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PATCH /payments · Change payments",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('answers 200, as the spec says', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Only your own rows. Otherwise nothing changes and the list is empty (Q5).\n\nAnswers: 200 The rows that changed; 400 Wrong input; 401 Not signed in; 403 A row of another landlord; 409 It clashes with a row that is there, or another row still needs it",
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/payments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "payments"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "\"QA body\"",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "DELETE /payments · Remove payments",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('answers 200, as the spec says', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "description": "Only your own rows. Otherwise nothing is removed and the list is empty (Q5).\n\nAnswers: 200 The rows that were removed; 400 Wrong input; 401 Not signed in; 403 A row of another landlord; 409 It clashes with a row that is there, or another row still needs it",
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/payments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "payments"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "paid_ahead_months",
+      "item": [
+        {
+          "name": "GET /paid_ahead_months · Read months paid ahead",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('answers 200, as the spec says', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "A landlord gets only their own rows; signed out the list is empty (Q5).\n\nAnswers: 200 The rows this person may see; 400 Wrong input; 401 Not signed in",
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/paid_ahead_months",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "paid_ahead_months"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "PATCH /paid_ahead_months · Change months paid ahead",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('answers 200, as the spec says', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Only your own rows. Otherwise nothing changes and the list is empty (Q5).\n\nAnswers: 200 The rows that changed; 400 Wrong input; 401 Not signed in; 403 A row of another landlord; 409 It clashes with a row that is there, or another row still needs it",
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/paid_ahead_months",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "paid_ahead_months"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "\"QA body\"",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "DELETE /paid_ahead_months · Remove months paid ahead",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('answers 200, as the spec says', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "description": "Only your own rows. Otherwise nothing is removed and the list is empty (Q5).\n\nAnswers: 200 The rows that were removed; 400 Wrong input; 401 Not signed in; 403 A row of another landlord; 409 It clashes with a row that is there, or another row still needs it",
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/paid_ahead_months",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "paid_ahead_months"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "deposit_entries",
+      "item": [
+        {
+          "name": "GET /deposit_entries · Read deposits",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('answers 200, as the spec says', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "A landlord gets only their own rows; signed out the list is empty (Q5).\n\nAnswers: 200 The rows this person may see; 400 Wrong input; 401 Not signed in",
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/deposit_entries",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "deposit_entries"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "PATCH /deposit_entries · Change deposits",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('answers 200, as the spec says', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Only your own rows. Otherwise nothing changes and the list is empty (Q5).\n\nAnswers: 200 The rows that changed; 400 Wrong input; 401 Not signed in; 403 A row of another landlord; 409 It clashes with a row that is there, or another row still needs it",
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/deposit_entries",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "deposit_entries"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "\"QA body\"",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "DELETE /deposit_entries · Remove deposits",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('answers 200, as the spec says', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "description": "Only your own rows. Otherwise nothing is removed and the list is empty (Q5).\n\nAnswers: 200 The rows that were removed; 400 Wrong input; 401 Not signed in; 403 A row of another landlord; 409 It clashes with a row that is there, or another row still needs it",
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/deposit_entries",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "deposit_entries"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "money_splits",
+      "item": [
+        {
+          "name": "GET /money_splits · Read where each piece of money came from and what it paid",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('answers 200, as the spec says', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "A landlord gets only their own rows; signed out the list is empty (Q5).\n\nAnswers: 200 The rows this person may see; 400 Wrong input; 401 Not signed in",
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/money_splits",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "money_splits"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "PATCH /money_splits · Change where each piece of money came from and what it paid",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('answers 200, as the spec says', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Only your own rows. Otherwise nothing changes and the list is empty (Q5).\n\nAnswers: 200 The rows that changed; 400 Wrong input; 401 Not signed in; 403 A row of another landlord; 409 It clashes with a row that is there, or another row still needs it",
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/money_splits",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "money_splits"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "\"QA body\"",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "DELETE /money_splits · Remove where each piece of money came from and what it paid",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('answers 200, as the spec says', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "description": "Only your own rows. Otherwise nothing is removed and the list is empty (Q5).\n\nAnswers: 200 The rows that were removed; 400 Wrong input; 401 Not signed in; 403 A row of another landlord; 409 It clashes with a row that is there, or another row still needs it",
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/money_splits",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "money_splits"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "rpc",
+      "item": [
+        {
+          "name": "GET /rpc/ping · Is the API awake",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('answers 200, as the spec says', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "Answers: 200 Always 1",
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/rpc/ping",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "rpc",
+                "ping"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "POST /rpc/save_money_change · Save a payment, deposit or correction, all or nothing",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('answers 204, as the spec says', () => pm.expect(pm.response.code).to.be.oneOf([204]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Checks that the amounts add up (docs/tech-stack.md, section 2).\n\nAnswers: 204 Saved; 400 Wrong input; 401 Not signed in; 403 A row of another landlord; 409 It clashes with a row that is there, or another row still needs it",
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/rpc/save_money_change",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "rpc",
+                "save_money_change"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "\"QA body\"",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "POST /rpc/create_invoices · Create the invoices of a round, all or nothing",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('answers 200, as the spec says', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Invoice numbers come from the database (docs/tech-stack.md, section 2).\n\nAnswers: 200 The IDs of the new invoices; 400 Wrong input; 401 Not signed in; 403 A row of another landlord; 409 It clashes with a row that is there, or another row still needs it",
+            "url": {
+              "raw": "{{baseUrl}}/rest/v1/rpc/create_invoices",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "rpc",
+                "create_invoices"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "\"QA body\"",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": ""
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  }
+}

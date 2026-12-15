@@ -1,0 +1,3485 @@
+# A draft: the project has no API spec. A developer confirms it before its results are called bugs.
+openapi: 3.1.0
+info:
+  title: Rent Manage API
+  version: (draft spec)
+  x-draft: Written by QA from supabase/migrations, docs/requirements.md (R and Q numbers), docs/tech-stack.md and what the forms accept, because the project has no spec. A developer confirms it.
+servers:
+  - url: http://localhost:5199/rest/v1
+paths:
+  /landlords:
+    get:
+      tags:
+        - landlords
+      summary: "Read the landlord: name and phone"
+      description: A landlord gets only their own rows; signed out the list is empty (Q5).
+      parameters:
+        - name: id
+          in: query
+          description: "Which row: eq.<id>"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: The rows this person may see
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/landlords"
+        "400":
+          description: Wrong input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    patch:
+      tags:
+        - landlords
+      summary: "Change the landlord: name and phone"
+      description: Only your own rows. Otherwise nothing changes and the list is empty (Q5).
+      parameters:
+        - name: id
+          in: query
+          description: "Which row: eq.<id>"
+          schema:
+            type: string
+        - name: Prefer
+          in: header
+          required: true
+          schema:
+            type: string
+          example: return=representation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {}
+      responses:
+        "200":
+          description: The rows that changed
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/landlords"
+        "400":
+          description: Wrong input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: A row of another landlord
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: It clashes with a row that is there, or another row still needs it
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /buildings:
+    get:
+      tags:
+        - buildings
+      summary: Read buildings
+      description: A landlord gets only their own rows; signed out the list is empty (Q5).
+      parameters:
+        - name: id
+          in: query
+          description: "Which row: eq.<id>"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: The rows this person may see
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/buildings"
+        "400":
+          description: Wrong input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    post:
+      tags:
+        - buildings
+      summary: Add buildings
+      description: A building has a name (R3, and the form needs one).
+      security:
+        - landlord: []
+      parameters:
+        - name: Prefer
+          in: header
+          required: true
+          schema:
+            type: string
+          example: return=representation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - name
+              properties:
+                name:
+                  type: string
+                  minLength: 1
+      responses:
+        "201":
+          description: The new row
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/buildings"
+        "400":
+          description: Wrong input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: A row of another landlord
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: It clashes with a row that is there, or another row still needs it
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    patch:
+      tags:
+        - buildings
+      summary: Change buildings
+      description: Only your own rows. Otherwise nothing changes and the list is empty (Q5).
+      parameters:
+        - name: id
+          in: query
+          description: "Which row: eq.<id>"
+          schema:
+            type: string
+        - name: Prefer
+          in: header
+          required: true
+          schema:
+            type: string
+          example: return=representation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {}
+      responses:
+        "200":
+          description: The rows that changed
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/buildings"
+        "400":
+          description: Wrong input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: A row of another landlord
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: It clashes with a row that is there, or another row still needs it
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    delete:
+      tags:
+        - buildings
+      summary: Remove buildings
+      description: Only your own rows. Otherwise nothing is removed and the list is empty (Q5).
+      parameters:
+        - name: id
+          in: query
+          description: "Which row: eq.<id>"
+          schema:
+            type: string
+        - name: Prefer
+          in: header
+          required: true
+          schema:
+            type: string
+          example: return=representation
+      responses:
+        "200":
+          description: The rows that were removed
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/buildings"
+        "400":
+          description: Wrong input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: A row of another landlord
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: It clashes with a row that is there, or another row still needs it
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /units:
+    get:
+      tags:
+        - units
+      summary: Read units of a building
+      description: A landlord gets only their own rows; signed out the list is empty (Q5).
+      parameters:
+        - name: id
+          in: query
+          description: "Which row: eq.<id>"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: The rows this person may see
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/units"
+        "400":
+          description: Wrong input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    post:
+      tags:
+        - units
+      summary: Add units of a building
+      description: Each unit has a name (R4).
+      security:
+        - landlord: []
+      parameters:
+        - name: Prefer
+          in: header
+          required: true
+          schema:
+            type: string
+          example: return=representation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - building_id
+                - name
+              properties:
+                building_id:
+                  type: string
+                  format: uuid
+                name:
+                  type: string
+                  minLength: 1
+      responses:
+        "201":
+          description: The new row
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/units"
+        "400":
+          description: Wrong input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: A row of another landlord
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: It clashes with a row that is there, or another row still needs it
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    patch:
+      tags:
+        - units
+      summary: Change units of a building
+      description: Only your own rows. Otherwise nothing changes and the list is empty (Q5).
+      parameters:
+        - name: id
+          in: query
+          description: "Which row: eq.<id>"
+          schema:
+            type: string
+        - name: Prefer
+          in: header
+          required: true
+          schema:
+            type: string
+          example: return=representation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {}
+      responses:
+        "200":
+          description: The rows that changed
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/units"
+        "400":
+          description: Wrong input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: A row of another landlord
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: It clashes with a row that is there, or another row still needs it
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    delete:
+      tags:
+        - units
+      summary: Remove units of a building
+      description: Only your own rows. Otherwise nothing is removed and the list is empty (Q5).
+      parameters:
+        - name: id
+          in: query
+          description: "Which row: eq.<id>"
+          schema:
+            type: string
+        - name: Prefer
+          in: header
+          required: true
+          schema:
+            type: string
+          example: return=representation
+      responses:
+        "200":
+          description: The rows that were removed
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/units"
+        "400":
+          description: Wrong input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: A row of another landlord
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: It clashes with a row that is there, or another row still needs it
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /unit_rents:
+    get:
+      tags:
+        - unit_rents
+      summary: Read rents of a unit, in paisa
+      description: A landlord gets only their own rows; signed out the list is empty (Q5).
+      parameters:
+        - name: id
+          in: query
+          description: "Which row: eq.<id>"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: The rows this person may see
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/unit_rents"
+        "400":
+          description: Wrong input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    post:
+      tags:
+        - unit_rents
+      summary: Add rents of a unit, in paisa
+      description: Each unit has its own rent (R4); the form takes amounts above 0 only.
+      security:
+        - landlord: []
+      parameters:
+        - name: Prefer
+          in: header
+          required: true
+          schema:
+            type: string
+          example: return=representation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - unit_id
+                - amount
+                - starts_from
+              properties:
+                unit_id:
+                  type: string
+                  format: uuid
+                amount:
+                  type: integer
+                  minimum: 1
+                starts_from:
+                  type: integer
+                  example: 208301
+      responses:
+        "201":
+          description: The new row
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/unit_rents"
+        "400":
+          description: Wrong input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: A row of another landlord
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: It clashes with a row that is there, or another row still needs it
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    patch:
+      tags:
+        - unit_rents
+      summary: Change rents of a unit, in paisa
+      description: Only your own rows. Otherwise nothing changes and the list is empty (Q5).
+      parameters:
+        - name: id
+          in: query
+          description: "Which row: eq.<id>"
+          schema:
+            type: string
+        - name: Prefer
+          in: header
+          required: true
+          schema:
+            type: string
+          example: return=representation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {}
+      responses:
+        "200":
+          description: The rows that changed
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/unit_rents"
+        "400":
+          description: Wrong input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: A row of another landlord
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: It clashes with a row that is there, or another row still needs it
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    delete:
+      tags:
+        - unit_rents
+      summary: Remove rents of a unit, in paisa
+      description: Only your own rows. Otherwise nothing is removed and the list is empty (Q5).
+      parameters:
+        - name: id
+          in: query
+          description: "Which row: eq.<id>"
+          schema:
+            type: string
+        - name: Prefer
+          in: header
+          required: true
+          schema:
+            type: string
+          example: return=representation
+      responses:
+        "200":
+          description: The rows that were removed
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/unit_rents"
+        "400":
+          description: Wrong input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: A row of another landlord
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: It clashes with a row that is there, or another row still needs it
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /tenants:
+    get:
+      tags:
+        - tenants
+      summary: Read tenants
+      description: A landlord gets only their own rows; signed out the list is empty (Q5).
+      parameters:
+        - name: id
+          in: query
+          description: "Which row: eq.<id>"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: The rows this person may see
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/tenants"
+        "400":
+          description: Wrong input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    post:
+      tags:
+        - tenants
+      summary: Add tenants
+      description: A tenant has a name (R7), pays before or after the month (R9), and has a billing day (R8) from 1 to 28.
+      security:
+        - landlord: []
+      parameters:
+        - name: Prefer
+          in: header
+          required: true
+          schema:
+            type: string
+          example: return=representation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - building_id
+                - name
+                - rent_timing
+              properties:
+                building_id:
+                  type: string
+                  format: uuid
+                name:
+                  type: string
+                  minLength: 1
+                rent_timing:
+                  type: string
+                  enum:
+                    - before
+                    - after
+                billing_day:
+                  type: integer
+                  minimum: 1
+                  maximum: 28
+      responses:
+        "201":
+          description: The new row
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/tenants"
+        "400":
+          description: Wrong input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: A row of another landlord
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: It clashes with a row that is there, or another row still needs it
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    patch:
+      tags:
+        - tenants
+      summary: Change tenants
+      description: Only your own rows. Otherwise nothing changes and the list is empty (Q5).
+      parameters:
+        - name: id
+          in: query
+          description: "Which row: eq.<id>"
+          schema:
+            type: string
+        - name: Prefer
+          in: header
+          required: true
+          schema:
+            type: string
+          example: return=representation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {}
+      responses:
+        "200":
+          description: The rows that changed
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/tenants"
+        "400":
+          description: Wrong input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: A row of another landlord
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: It clashes with a row that is there, or another row still needs it
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    delete:
+      tags:
+        - tenants
+      summary: Remove tenants
+      description: Only your own rows. Otherwise nothing is removed and the list is empty (Q5).
+      parameters:
+        - name: id
+          in: query
+          description: "Which row: eq.<id>"
+          schema:
+            type: string
+        - name: Prefer
+          in: header
+          required: true
+          schema:
+            type: string
+          example: return=representation
+      responses:
+        "200":
+          description: The rows that were removed
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/tenants"
+        "400":
+          description: Wrong input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: A row of another landlord
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: It clashes with a row that is there, or another row still needs it
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /tenant_units:
+    get:
+      tags:
+        - tenant_units
+      summary: Read which tenant has which unit, from when to when
+      description: A landlord gets only their own rows; signed out the list is empty (Q5).
+      parameters:
+        - name: id
+          in: query
+          description: "Which row: eq.<id>"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: The rows this person may see
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/tenant_units"
+        "400":
+          description: Wrong input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    post:
+      tags:
+        - tenant_units
+      summary: Add which tenant has which unit, from when to when
+      description: A unit has one open stay at a time.
+      security:
+        - landlord: []
+      parameters:
+        - name: Prefer
+          in: header
+          required: true
+          schema:
+            type: string
+          example: return=representation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - tenant_id
+                - unit_id
+                - start_date
+              properties:
+                tenant_id:
+                  type: string
+                  format: uuid
+                unit_id:
+                  type: string
+                  format: uuid
+                start_date:
+                  type: string
+                  format: date
+      responses:
+        "201":
+          description: The new row
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/tenant_units"
+        "400":
+          description: Wrong input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: A row of another landlord
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: It clashes with a row that is there, or another row still needs it
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    patch:
+      tags:
+        - tenant_units
+      summary: Change which tenant has which unit, from when to when
+      description: Only your own rows. Otherwise nothing changes and the list is empty (Q5).
+      parameters:
+        - name: id
+          in: query
+          description: "Which row: eq.<id>"
+          schema:
+            type: string
+        - name: Prefer
+          in: header
+          required: true
+          schema:
+            type: string
+          example: return=representation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {}
+      responses:
+        "200":
+          description: The rows that changed
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/tenant_units"
+        "400":
+          description: Wrong input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: A row of another landlord
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: It clashes with a row that is there, or another row still needs it
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    delete:
+      tags:
+        - tenant_units
+      summary: Remove which tenant has which unit, from when to when
+      description: Only your own rows. Otherwise nothing is removed and the list is empty (Q5).
+      parameters:
+        - name: id
+          in: query
+          description: "Which row: eq.<id>"
+          schema:
+            type: string
+        - name: Prefer
+          in: header
+          required: true
+          schema:
+            type: string
+          example: return=representation
+      responses:
+        "200":
+          description: The rows that were removed
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/tenant_units"
+        "400":
+          description: Wrong input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: A row of another landlord
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: It clashes with a row that is there, or another row still needs it
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /charges:
+    get:
+      tags:
+        - charges
+      summary: Read charges of a building
+      description: A landlord gets only their own rows; signed out the list is empty (Q5).
+      parameters:
+        - name: id
+          in: query
+          description: "Which row: eq.<id>"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: The rows this person may see
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/charges"
+        "400":
+          description: Wrong input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    post:
+      tags:
+        - charges
+      summary: Add charges of a building
+      description: Fixed or by meter (R15); the form takes amounts above 0 only.
+      security:
+        - landlord: []
+      parameters:
+        - name: Prefer
+          in: header
+          required: true
+          schema:
+            type: string
+          example: return=representation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - building_id
+                - name
+                - kind
+              properties:
+                building_id:
+                  type: string
+                  format: uuid
+                name:
+                  type: string
+                  minLength: 1
+                kind:
+                  type: string
+                  enum:
+                    - fixed
+                    - meter
+                amount:
+                  type: integer
+                  minimum: 1
+      responses:
+        "201":
+          description: The new row
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/charges"
+        "400":
+          description: Wrong input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: A row of another landlord
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: It clashes with a row that is there, or another row still needs it
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    patch:
+      tags:
+        - charges
+      summary: Change charges of a building
+      description: Only your own rows. Otherwise nothing changes and the list is empty (Q5).
+      parameters:
+        - name: id
+          in: query
+          description: "Which row: eq.<id>"
+          schema:
+            type: string
+        - name: Prefer
+          in: header
+          required: true
+          schema:
+            type: string
+          example: return=representation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {}
+      responses:
+        "200":
+          description: The rows that changed
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/charges"
+        "400":
+          description: Wrong input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: A row of another landlord
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: It clashes with a row that is there, or another row still needs it
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    delete:
+      tags:
+        - charges
+      summary: Remove charges of a building
+      description: Only your own rows. Otherwise nothing is removed and the list is empty (Q5).
+      parameters:
+        - name: id
+          in: query
+          description: "Which row: eq.<id>"
+          schema:
+            type: string
+        - name: Prefer
+          in: header
+          required: true
+          schema:
+            type: string
+          example: return=representation
+      responses:
+        "200":
+          description: The rows that were removed
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/charges"
+        "400":
+          description: Wrong input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: A row of another landlord
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: It clashes with a row that is there, or another row still needs it
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /unit_charges:
+    get:
+      tags:
+        - unit_charges
+      summary: Read charges with their own amount for one unit
+      description: A landlord gets only their own rows; signed out the list is empty (Q5).
+      parameters:
+        - name: id
+          in: query
+          description: "Which row: eq.<id>"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: The rows this person may see
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/unit_charges"
+        "400":
+          description: Wrong input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    post:
+      tags:
+        - unit_charges
+      summary: Add charges with their own amount for one unit
+      description: A unit amount goes before the building amount (R14).
+      security:
+        - landlord: []
+      parameters:
+        - name: Prefer
+          in: header
+          required: true
+          schema:
+            type: string
+          example: return=representation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - unit_id
+                - charge_id
+              properties:
+                unit_id:
+                  type: string
+                  format: uuid
+                charge_id:
+                  type: string
+                  format: uuid
+      responses:
+        "201":
+          description: The new row
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/unit_charges"
+        "400":
+          description: Wrong input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: A row of another landlord
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: It clashes with a row that is there, or another row still needs it
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    patch:
+      tags:
+        - unit_charges
+      summary: Change charges with their own amount for one unit
+      description: Only your own rows. Otherwise nothing changes and the list is empty (Q5).
+      parameters:
+        - name: id
+          in: query
+          description: "Which row: eq.<id>"
+          schema:
+            type: string
+        - name: Prefer
+          in: header
+          required: true
+          schema:
+            type: string
+          example: return=representation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {}
+      responses:
+        "200":
+          description: The rows that changed
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/unit_charges"
+        "400":
+          description: Wrong input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: A row of another landlord
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: It clashes with a row that is there, or another row still needs it
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    delete:
+      tags:
+        - unit_charges
+      summary: Remove charges with their own amount for one unit
+      description: Only your own rows. Otherwise nothing is removed and the list is empty (Q5).
+      parameters:
+        - name: id
+          in: query
+          description: "Which row: eq.<id>"
+          schema:
+            type: string
+        - name: Prefer
+          in: header
+          required: true
+          schema:
+            type: string
+          example: return=representation
+      responses:
+        "200":
+          description: The rows that were removed
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/unit_charges"
+        "400":
+          description: Wrong input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: A row of another landlord
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: It clashes with a row that is there, or another row still needs it
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /meter_readings:
+    get:
+      tags:
+        - meter_readings
+      summary: Read meter readings
+      description: A landlord gets only their own rows; signed out the list is empty (Q5).
+      parameters:
+        - name: id
+          in: query
+          description: "Which row: eq.<id>"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: The rows this person may see
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/meter_readings"
+        "400":
+          description: Wrong input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    post:
+      tags:
+        - meter_readings
+      summary: Add meter readings
+      description: One reading for each unit, charge and month (R17).
+      security:
+        - landlord: []
+      parameters:
+        - name: Prefer
+          in: header
+          required: true
+          schema:
+            type: string
+          example: return=representation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - unit_id
+                - charge_id
+                - month
+              properties:
+                unit_id:
+                  type: string
+                  format: uuid
+                charge_id:
+                  type: string
+                  format: uuid
+                month:
+                  type: integer
+                  example: 208306
+      responses:
+        "201":
+          description: The new row
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/meter_readings"
+        "400":
+          description: Wrong input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: A row of another landlord
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: It clashes with a row that is there, or another row still needs it
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    patch:
+      tags:
+        - meter_readings
+      summary: Change meter readings
+      description: Only your own rows. Otherwise nothing changes and the list is empty (Q5).
+      parameters:
+        - name: id
+          in: query
+          description: "Which row: eq.<id>"
+          schema:
+            type: string
+        - name: Prefer
+          in: header
+          required: true
+          schema:
+            type: string
+          example: return=representation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {}
+      responses:
+        "200":
+          description: The rows that changed
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/meter_readings"
+        "400":
+          description: Wrong input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: A row of another landlord
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: It clashes with a row that is there, or another row still needs it
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    delete:
+      tags:
+        - meter_readings
+      summary: Remove meter readings
+      description: Only your own rows. Otherwise nothing is removed and the list is empty (Q5).
+      parameters:
+        - name: id
+          in: query
+          description: "Which row: eq.<id>"
+          schema:
+            type: string
+        - name: Prefer
+          in: header
+          required: true
+          schema:
+            type: string
+          example: return=representation
+      responses:
+        "200":
+          description: The rows that were removed
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/meter_readings"
+        "400":
+          description: Wrong input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: A row of another landlord
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: It clashes with a row that is there, or another row still needs it
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /billing_rounds:
+    get:
+      tags:
+        - billing_rounds
+      summary: Read billing rounds of a building
+      description: A landlord gets only their own rows; signed out the list is empty (Q5).
+      parameters:
+        - name: id
+          in: query
+          description: "Which row: eq.<id>"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: The rows this person may see
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/billing_rounds"
+        "400":
+          description: Wrong input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    post:
+      tags:
+        - billing_rounds
+      summary: Add billing rounds of a building
+      description: One round for each building and month (R23).
+      security:
+        - landlord: []
+      parameters:
+        - name: Prefer
+          in: header
+          required: true
+          schema:
+            type: string
+          example: return=representation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - building_id
+                - month
+              properties:
+                building_id:
+                  type: string
+                  format: uuid
+                month:
+                  type: integer
+                  example: 208306
+      responses:
+        "201":
+          description: The new row
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/billing_rounds"
+        "400":
+          description: Wrong input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: A row of another landlord
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: It clashes with a row that is there, or another row still needs it
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    patch:
+      tags:
+        - billing_rounds
+      summary: Change billing rounds of a building
+      description: Only your own rows. Otherwise nothing changes and the list is empty (Q5).
+      parameters:
+        - name: id
+          in: query
+          description: "Which row: eq.<id>"
+          schema:
+            type: string
+        - name: Prefer
+          in: header
+          required: true
+          schema:
+            type: string
+          example: return=representation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {}
+      responses:
+        "200":
+          description: The rows that changed
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/billing_rounds"
+        "400":
+          description: Wrong input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: A row of another landlord
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: It clashes with a row that is there, or another row still needs it
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    delete:
+      tags:
+        - billing_rounds
+      summary: Remove billing rounds of a building
+      description: Only your own rows. Otherwise nothing is removed and the list is empty (Q5).
+      parameters:
+        - name: id
+          in: query
+          description: "Which row: eq.<id>"
+          schema:
+            type: string
+        - name: Prefer
+          in: header
+          required: true
+          schema:
+            type: string
+          example: return=representation
+      responses:
+        "200":
+          description: The rows that were removed
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/billing_rounds"
+        "400":
+          description: Wrong input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: A row of another landlord
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: It clashes with a row that is there, or another row still needs it
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /invoices:
+    get:
+      tags:
+        - invoices
+      summary: Read invoices
+      description: A landlord gets only their own rows; signed out the list is empty (Q5).
+      parameters:
+        - name: id
+          in: query
+          description: "Which row: eq.<id>"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: The rows this person may see
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/invoices"
+        "400":
+          description: Wrong input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    patch:
+      tags:
+        - invoices
+      summary: Change invoices
+      description: Only your own rows. Otherwise nothing changes and the list is empty (Q5).
+      parameters:
+        - name: id
+          in: query
+          description: "Which row: eq.<id>"
+          schema:
+            type: string
+        - name: Prefer
+          in: header
+          required: true
+          schema:
+            type: string
+          example: return=representation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {}
+      responses:
+        "200":
+          description: The rows that changed
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/invoices"
+        "400":
+          description: Wrong input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: A row of another landlord
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: It clashes with a row that is there, or another row still needs it
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    delete:
+      tags:
+        - invoices
+      summary: Remove invoices
+      description: Only your own rows. Otherwise nothing is removed and the list is empty (Q5).
+      parameters:
+        - name: id
+          in: query
+          description: "Which row: eq.<id>"
+          schema:
+            type: string
+        - name: Prefer
+          in: header
+          required: true
+          schema:
+            type: string
+          example: return=representation
+      responses:
+        "200":
+          description: The rows that were removed
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/invoices"
+        "400":
+          description: Wrong input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: A row of another landlord
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: It clashes with a row that is there, or another row still needs it
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /invoice_lines:
+    get:
+      tags:
+        - invoice_lines
+      summary: Read lines of the invoices
+      description: A landlord gets only their own rows; signed out the list is empty (Q5).
+      parameters:
+        - name: id
+          in: query
+          description: "Which row: eq.<id>"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: The rows this person may see
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/invoice_lines"
+        "400":
+          description: Wrong input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    patch:
+      tags:
+        - invoice_lines
+      summary: Change lines of the invoices
+      description: Only your own rows. Otherwise nothing changes and the list is empty (Q5).
+      parameters:
+        - name: id
+          in: query
+          description: "Which row: eq.<id>"
+          schema:
+            type: string
+        - name: Prefer
+          in: header
+          required: true
+          schema:
+            type: string
+          example: return=representation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {}
+      responses:
+        "200":
+          description: The rows that changed
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/invoice_lines"
+        "400":
+          description: Wrong input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: A row of another landlord
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: It clashes with a row that is there, or another row still needs it
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    delete:
+      tags:
+        - invoice_lines
+      summary: Remove lines of the invoices
+      description: Only your own rows. Otherwise nothing is removed and the list is empty (Q5).
+      parameters:
+        - name: id
+          in: query
+          description: "Which row: eq.<id>"
+          schema:
+            type: string
+        - name: Prefer
+          in: header
+          required: true
+          schema:
+            type: string
+          example: return=representation
+      responses:
+        "200":
+          description: The rows that were removed
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/invoice_lines"
+        "400":
+          description: Wrong input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: A row of another landlord
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: It clashes with a row that is there, or another row still needs it
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /payments:
+    get:
+      tags:
+        - payments
+      summary: Read payments
+      description: A landlord gets only their own rows; signed out the list is empty (Q5).
+      parameters:
+        - name: id
+          in: query
+          description: "Which row: eq.<id>"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: The rows this person may see
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/payments"
+        "400":
+          description: Wrong input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    patch:
+      tags:
+        - payments
+      summary: Change payments
+      description: Only your own rows. Otherwise nothing changes and the list is empty (Q5).
+      parameters:
+        - name: id
+          in: query
+          description: "Which row: eq.<id>"
+          schema:
+            type: string
+        - name: Prefer
+          in: header
+          required: true
+          schema:
+            type: string
+          example: return=representation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {}
+      responses:
+        "200":
+          description: The rows that changed
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/payments"
+        "400":
+          description: Wrong input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: A row of another landlord
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: It clashes with a row that is there, or another row still needs it
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    delete:
+      tags:
+        - payments
+      summary: Remove payments
+      description: Only your own rows. Otherwise nothing is removed and the list is empty (Q5).
+      parameters:
+        - name: id
+          in: query
+          description: "Which row: eq.<id>"
+          schema:
+            type: string
+        - name: Prefer
+          in: header
+          required: true
+          schema:
+            type: string
+          example: return=representation
+      responses:
+        "200":
+          description: The rows that were removed
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/payments"
+        "400":
+          description: Wrong input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: A row of another landlord
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: It clashes with a row that is there, or another row still needs it
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    post:
+      tags:
+        - payments
+      summary: Add a payment by itself, past the check of the money
+      description: "Not meant to work: money is saved by a database function that checks that the amounts add up (docs/tech-stack.md, section 2)."
+      security:
+        - landlord: []
+      parameters:
+        - name: Prefer
+          in: header
+          required: true
+          schema:
+            type: string
+          example: return=representation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {}
+      responses:
+        "400":
+          description: Wrong input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: A row of another landlord
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: It clashes with a row that is there, or another row still needs it
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /paid_ahead_months:
+    get:
+      tags:
+        - paid_ahead_months
+      summary: Read months paid ahead
+      description: A landlord gets only their own rows; signed out the list is empty (Q5).
+      parameters:
+        - name: id
+          in: query
+          description: "Which row: eq.<id>"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: The rows this person may see
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/paid_ahead_months"
+        "400":
+          description: Wrong input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    patch:
+      tags:
+        - paid_ahead_months
+      summary: Change months paid ahead
+      description: Only your own rows. Otherwise nothing changes and the list is empty (Q5).
+      parameters:
+        - name: id
+          in: query
+          description: "Which row: eq.<id>"
+          schema:
+            type: string
+        - name: Prefer
+          in: header
+          required: true
+          schema:
+            type: string
+          example: return=representation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {}
+      responses:
+        "200":
+          description: The rows that changed
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/paid_ahead_months"
+        "400":
+          description: Wrong input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: A row of another landlord
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: It clashes with a row that is there, or another row still needs it
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    delete:
+      tags:
+        - paid_ahead_months
+      summary: Remove months paid ahead
+      description: Only your own rows. Otherwise nothing is removed and the list is empty (Q5).
+      parameters:
+        - name: id
+          in: query
+          description: "Which row: eq.<id>"
+          schema:
+            type: string
+        - name: Prefer
+          in: header
+          required: true
+          schema:
+            type: string
+          example: return=representation
+      responses:
+        "200":
+          description: The rows that were removed
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/paid_ahead_months"
+        "400":
+          description: Wrong input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: A row of another landlord
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: It clashes with a row that is there, or another row still needs it
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /deposit_entries:
+    get:
+      tags:
+        - deposit_entries
+      summary: Read deposits
+      description: A landlord gets only their own rows; signed out the list is empty (Q5).
+      parameters:
+        - name: id
+          in: query
+          description: "Which row: eq.<id>"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: The rows this person may see
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/deposit_entries"
+        "400":
+          description: Wrong input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    patch:
+      tags:
+        - deposit_entries
+      summary: Change deposits
+      description: Only your own rows. Otherwise nothing changes and the list is empty (Q5).
+      parameters:
+        - name: id
+          in: query
+          description: "Which row: eq.<id>"
+          schema:
+            type: string
+        - name: Prefer
+          in: header
+          required: true
+          schema:
+            type: string
+          example: return=representation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {}
+      responses:
+        "200":
+          description: The rows that changed
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/deposit_entries"
+        "400":
+          description: Wrong input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: A row of another landlord
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: It clashes with a row that is there, or another row still needs it
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    delete:
+      tags:
+        - deposit_entries
+      summary: Remove deposits
+      description: Only your own rows. Otherwise nothing is removed and the list is empty (Q5).
+      parameters:
+        - name: id
+          in: query
+          description: "Which row: eq.<id>"
+          schema:
+            type: string
+        - name: Prefer
+          in: header
+          required: true
+          schema:
+            type: string
+          example: return=representation
+      responses:
+        "200":
+          description: The rows that were removed
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/deposit_entries"
+        "400":
+          description: Wrong input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: A row of another landlord
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: It clashes with a row that is there, or another row still needs it
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /money_splits:
+    get:
+      tags:
+        - money_splits
+      summary: Read where each piece of money came from and what it paid
+      description: A landlord gets only their own rows; signed out the list is empty (Q5).
+      parameters:
+        - name: id
+          in: query
+          description: "Which row: eq.<id>"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: The rows this person may see
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/money_splits"
+        "400":
+          description: Wrong input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    patch:
+      tags:
+        - money_splits
+      summary: Change where each piece of money came from and what it paid
+      description: Only your own rows. Otherwise nothing changes and the list is empty (Q5).
+      parameters:
+        - name: id
+          in: query
+          description: "Which row: eq.<id>"
+          schema:
+            type: string
+        - name: Prefer
+          in: header
+          required: true
+          schema:
+            type: string
+          example: return=representation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {}
+      responses:
+        "200":
+          description: The rows that changed
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/money_splits"
+        "400":
+          description: Wrong input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: A row of another landlord
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: It clashes with a row that is there, or another row still needs it
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    delete:
+      tags:
+        - money_splits
+      summary: Remove where each piece of money came from and what it paid
+      description: Only your own rows. Otherwise nothing is removed and the list is empty (Q5).
+      parameters:
+        - name: id
+          in: query
+          description: "Which row: eq.<id>"
+          schema:
+            type: string
+        - name: Prefer
+          in: header
+          required: true
+          schema:
+            type: string
+          example: return=representation
+      responses:
+        "200":
+          description: The rows that were removed
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/money_splits"
+        "400":
+          description: Wrong input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: A row of another landlord
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: It clashes with a row that is there, or another row still needs it
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /rpc/ping:
+    get:
+      tags:
+        - rpc
+      summary: Is the API awake
+      responses:
+        "200":
+          description: Always 1
+          content:
+            application/json:
+              schema:
+                type: integer
+                const: 1
+  /rpc/save_money_change:
+    post:
+      tags:
+        - rpc
+      summary: Save a payment, deposit or correction, all or nothing
+      description: Checks that the amounts add up (docs/tech-stack.md, section 2).
+      security:
+        - landlord: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {}
+      responses:
+        "204":
+          description: Saved
+        "400":
+          description: Wrong input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: A row of another landlord
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: It clashes with a row that is there, or another row still needs it
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /rpc/create_invoices:
+    post:
+      tags:
+        - rpc
+      summary: Create the invoices of a round, all or nothing
+      description: Invoice numbers come from the database (docs/tech-stack.md, section 2).
+      security:
+        - landlord: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {}
+      responses:
+        "200":
+          description: The IDs of the new invoices
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+                  format: uuid
+        "400":
+          description: Wrong input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: A row of another landlord
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: It clashes with a row that is there, or another row still needs it
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+components:
+  schemas:
+    Error:
+      type: object
+      required:
+        - message
+      properties:
+        code:
+          type:
+            - string
+            - "null"
+        message:
+          type: string
+    landlords:
+      type: object
+      required:
+        - id
+        - name
+        - phone
+        - next_invoice_number
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type:
+            - string
+            - "null"
+        phone:
+          type:
+            - string
+            - "null"
+        next_invoice_number:
+          type: integer
+    buildings:
+      type: object
+      required:
+        - id
+        - landlord_id
+        - name
+        - address
+        - archived_at
+      properties:
+        id:
+          type: string
+          format: uuid
+        landlord_id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        address:
+          type:
+            - string
+            - "null"
+        archived_at:
+          type:
+            - string
+            - "null"
+          format: date-time
+    units:
+      type: object
+      required:
+        - id
+        - landlord_id
+        - building_id
+        - name
+        - archived_at
+      properties:
+        id:
+          type: string
+          format: uuid
+        landlord_id:
+          type: string
+          format: uuid
+        building_id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        archived_at:
+          type:
+            - string
+            - "null"
+          format: date-time
+    unit_rents:
+      type: object
+      required:
+        - id
+        - landlord_id
+        - unit_id
+        - amount
+        - starts_from
+      properties:
+        id:
+          type: string
+          format: uuid
+        landlord_id:
+          type: string
+          format: uuid
+        unit_id:
+          type: string
+          format: uuid
+        amount:
+          type: integer
+        starts_from:
+          type: integer
+    tenants:
+      type: object
+      required:
+        - id
+        - landlord_id
+        - building_id
+        - name
+        - phone
+        - billing_day
+        - rent_timing
+        - first_bill_month
+        - opening_due
+        - moved_in
+        - moved_out
+        - version
+      properties:
+        id:
+          type: string
+          format: uuid
+        landlord_id:
+          type: string
+          format: uuid
+        building_id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        phone:
+          type:
+            - string
+            - "null"
+        billing_day:
+          type: integer
+        rent_timing:
+          type: string
+          enum:
+            - before
+            - after
+        first_bill_month:
+          type:
+            - integer
+            - "null"
+        opening_due:
+          type: integer
+        moved_in:
+          type:
+            - string
+            - "null"
+          format: date
+        moved_out:
+          type:
+            - string
+            - "null"
+          format: date
+        version:
+          type: integer
+    tenant_units:
+      type: object
+      required:
+        - id
+        - landlord_id
+        - tenant_id
+        - unit_id
+        - start_date
+        - end_date
+      properties:
+        id:
+          type: string
+          format: uuid
+        landlord_id:
+          type: string
+          format: uuid
+        tenant_id:
+          type: string
+          format: uuid
+        unit_id:
+          type: string
+          format: uuid
+        start_date:
+          type: string
+          format: date
+        end_date:
+          type:
+            - string
+            - "null"
+          format: date
+    charges:
+      type: object
+      required:
+        - id
+        - landlord_id
+        - building_id
+        - name
+        - kind
+        - amount
+        - rate
+        - archived_at
+      properties:
+        id:
+          type: string
+          format: uuid
+        landlord_id:
+          type: string
+          format: uuid
+        building_id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        kind:
+          type: string
+          enum:
+            - fixed
+            - meter
+        amount:
+          type:
+            - integer
+            - "null"
+        rate:
+          type:
+            - integer
+            - "null"
+        archived_at:
+          type:
+            - string
+            - "null"
+          format: date-time
+    unit_charges:
+      type: object
+      required:
+        - id
+        - landlord_id
+        - unit_id
+        - charge_id
+        - amount
+        - rate
+        - not_charged
+      properties:
+        id:
+          type: string
+          format: uuid
+        landlord_id:
+          type: string
+          format: uuid
+        unit_id:
+          type: string
+          format: uuid
+        charge_id:
+          type: string
+          format: uuid
+        amount:
+          type:
+            - integer
+            - "null"
+        rate:
+          type:
+            - integer
+            - "null"
+        not_charged:
+          type: boolean
+    meter_readings:
+      type: object
+      required:
+        - id
+        - landlord_id
+        - unit_id
+        - charge_id
+        - month
+        - previous
+        - current
+        - rate
+        - direct_amount
+      properties:
+        id:
+          type: string
+          format: uuid
+        landlord_id:
+          type: string
+          format: uuid
+        unit_id:
+          type: string
+          format: uuid
+        charge_id:
+          type: string
+          format: uuid
+        month:
+          type: integer
+        previous:
+          type:
+            - integer
+            - "null"
+        current:
+          type:
+            - integer
+            - "null"
+        rate:
+          type:
+            - integer
+            - "null"
+        direct_amount:
+          type:
+            - integer
+            - "null"
+    billing_rounds:
+      type: object
+      required:
+        - id
+        - landlord_id
+        - building_id
+        - month
+        - finished_at
+      properties:
+        id:
+          type: string
+          format: uuid
+        landlord_id:
+          type: string
+          format: uuid
+        building_id:
+          type: string
+          format: uuid
+        month:
+          type: integer
+        finished_at:
+          type:
+            - string
+            - "null"
+          format: date-time
+    invoices:
+      type: object
+      required:
+        - id
+        - landlord_id
+        - tenant_id
+        - round_id
+        - number
+        - billing_month
+        - issue_date
+        - previous_due
+        - previous_due_label
+        - paid_ahead_applied
+        - total
+        - shared_at
+        - is_final
+      properties:
+        id:
+          type: string
+          format: uuid
+        landlord_id:
+          type: string
+          format: uuid
+        tenant_id:
+          type: string
+          format: uuid
+        round_id:
+          type:
+            - string
+            - "null"
+          format: uuid
+        number:
+          type: integer
+        billing_month:
+          type: integer
+        issue_date:
+          type: string
+          format: date
+        previous_due:
+          type: integer
+        previous_due_label:
+          type:
+            - string
+            - "null"
+        paid_ahead_applied:
+          type: integer
+        total:
+          type: integer
+        shared_at:
+          type:
+            - string
+            - "null"
+          format: date-time
+        is_final:
+          type: boolean
+    invoice_lines:
+      type: object
+      required:
+        - id
+        - landlord_id
+        - invoice_id
+        - unit_id
+        - kind
+        - label
+        - month_covered
+        - details
+        - amount
+        - position
+      properties:
+        id:
+          type: string
+          format: uuid
+        landlord_id:
+          type: string
+          format: uuid
+        invoice_id:
+          type: string
+          format: uuid
+        unit_id:
+          type:
+            - string
+            - "null"
+          format: uuid
+        kind:
+          type: string
+          enum:
+            - rent
+            - charge
+            - one_off
+        label:
+          type: string
+        month_covered:
+          type:
+            - integer
+            - "null"
+        details:
+          type:
+            - string
+            - "null"
+        amount:
+          type: integer
+        position:
+          type: integer
+    payments:
+      type: object
+      required:
+        - id
+        - landlord_id
+        - tenant_id
+        - amount
+        - paid_on
+        - receipt_path
+      properties:
+        id:
+          type: string
+          format: uuid
+        landlord_id:
+          type: string
+          format: uuid
+        tenant_id:
+          type: string
+          format: uuid
+        amount:
+          type: integer
+          exclusiveMinimum: 0
+        paid_on:
+          type: string
+          format: date
+        receipt_path:
+          type:
+            - string
+            - "null"
+    paid_ahead_months:
+      type: object
+      required:
+        - id
+        - landlord_id
+        - tenant_id
+        - month
+        - locked
+        - unit_amounts
+      properties:
+        id:
+          type: string
+          format: uuid
+        landlord_id:
+          type: string
+          format: uuid
+        tenant_id:
+          type: string
+          format: uuid
+        month:
+          type: integer
+        locked:
+          type: integer
+          exclusiveMinimum: 0
+        unit_amounts:
+          type: object
+    deposit_entries:
+      type: object
+      required:
+        - id
+        - landlord_id
+        - tenant_id
+        - amount
+        - entry_date
+        - kind
+      properties:
+        id:
+          type: string
+          format: uuid
+        landlord_id:
+          type: string
+          format: uuid
+        tenant_id:
+          type: string
+          format: uuid
+        amount:
+          type: integer
+          exclusiveMinimum: 0
+        entry_date:
+          type: string
+          format: date
+        kind:
+          type: string
+          enum:
+            - received
+            - returned
+            - used_for_dues
+            - kept
+            - refund
+    money_splits:
+      type: object
+      required:
+        - id
+        - landlord_id
+        - tenant_id
+        - source_kind
+        - source_id
+        - target_kind
+        - target_id
+        - amount
+      properties:
+        id:
+          type: string
+          format: uuid
+        landlord_id:
+          type: string
+          format: uuid
+        tenant_id:
+          type: string
+          format: uuid
+        source_kind:
+          type: string
+          enum:
+            - payment
+            - deposit
+            - opening
+            - forgiven
+            - credit
+        source_id:
+          type:
+            - string
+            - "null"
+          format: uuid
+        target_kind:
+          type: string
+          enum:
+            - line
+            - opening_due
+            - paid_ahead_month
+            - held
+            - refunded
+        target_id:
+          type:
+            - string
+            - "null"
+          format: uuid
+        amount:
+          type: integer
+          exclusiveMinimum: 0
+  securitySchemes:
+    landlord:
+      type: http
+      scheme: bearer

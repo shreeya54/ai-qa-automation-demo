@@ -1,0 +1,172 @@
+# The whole app in one take, for the recording. Not a test case: the cases are in mobile/flows and mobile/appium.
+# Each "say" line is the caption of the steps after it: module | test case | what is checked.
+appId: ${APP_ID}
+name: "Recording - the whole app"
+onFlowComplete:
+  - setOrientation: PORTRAIT
+---
+- runFlow: ../subflows/open-signed-out.yaml
+# ---------- Sign in ----------
+- evalScript: "${output.say = 'Sign in | TC_005 | Empty fields are refused'}"
+- tapOn:
+    id: "sign_in"
+    waitToSettleTimeoutMs: 600
+- assertVisible: "Enter your email and password"
+- evalScript: "${output.say = 'Sign in | TC_006 | An email without a password is refused'}"
+- tapOn:
+    id: "email"
+    waitToSettleTimeoutMs: 600
+- inputText: ${TENANT_EMAIL}
+- tapOn:
+    id: "sign_in"
+    waitToSettleTimeoutMs: 600
+- assertVisible: "Enter your email and password"
+- evalScript: "${output.say = 'Sign in | TC_007 | A password without an email is refused'}"
+- tapOn:
+    id: "email"
+    waitToSettleTimeoutMs: 600
+- eraseText: 30
+- evalScript: "${output.cover = 'on'}"
+- tapOn:
+    id: "password"
+    waitToSettleTimeoutMs: 600
+- inputText: ${TENANT_PASSWORD}
+- tapOn:
+    id: "sign_in"
+    waitToSettleTimeoutMs: 600
+- assertVisible: "Enter your email and password"
+- evalScript: "${output.say = 'Sign in | TC_003 | An email that has no account is refused'}"
+- tapOn:
+    id: "email"
+    waitToSettleTimeoutMs: 600
+- inputText: "nobody@rentdesk.test"
+- tapOn:
+    id: "sign_in"
+    waitToSettleTimeoutMs: 600
+- assertVisible: "Email or password is wrong"
+- evalScript: "${output.say = 'Sign in | TC_002 | A wrong password is refused'}"
+- tapOn:
+    id: "email"
+    waitToSettleTimeoutMs: 600
+- eraseText: 30
+- inputText: ${TENANT_EMAIL}
+- evalScript: ${output.other = 'x'.repeat(12)}
+- tapOn:
+    id: "password"
+    waitToSettleTimeoutMs: 600
+- eraseText: 30
+- inputText: ${output.other}
+- tapOn:
+    id: "sign_in"
+    waitToSettleTimeoutMs: 600
+- assertVisible: "Email or password is wrong"
+- evalScript: "${output.say = 'Sign in | TC_001 · TC_004 | The tenant signs in after a refused try'}"
+- tapOn:
+    id: "password"
+    waitToSettleTimeoutMs: 600
+- eraseText: 30
+- inputText: ${TENANT_PASSWORD}
+- tapOn:
+    id: "sign_in"
+    waitToSettleTimeoutMs: 600
+- assertVisible: "Invoices"
+# ---------- Invoices ----------
+- evalScript: "${output.say = 'Invoices | TC_015 | Every invoice with its title, amount and status'}"
+- assertVisible: 'January rent.*€850\.00\W+Unpaid'
+- assertVisible: 'December rent.*€850\.00\W+Paid'
+- evalScript: "${output.say = 'Invoices | TC_019 | A paid invoice cannot be paid again'}"
+- tapOn:
+    text: "December rent.*"
+    waitToSettleTimeoutMs: 600
+- assertVisible: "Status: Paid"
+- assertNotVisible:
+    id: "pay"
+- tapOn:
+    id: "back"
+    waitToSettleTimeoutMs: 600
+- evalScript: "${output.say = 'Invoices | TC_016 | An unpaid invoice has Pay now'}"
+- tapOn:
+    text: "January rent.*"
+    waitToSettleTimeoutMs: 600
+- assertVisible: "Status: Unpaid"
+- assertVisible:
+    id: "pay"
+- evalScript: "${output.say = 'Invoices | TC_024 | Pay the rent: the invoice shows Paid'}"
+- tapOn:
+    id: "pay"
+    waitToSettleTimeoutMs: 600
+- assertVisible: "Status: Paid"
+- evalScript: "${output.say = 'Invoices | TC_018 | The list shows Paid after the payment'}"
+- tapOn:
+    id: "back"
+    waitToSettleTimeoutMs: 600
+- assertVisible: 'January rent.*€850\.00\W+Paid'
+# ---------- Profile ----------
+- evalScript: "${output.say = 'Profile | TC_025 | Save a phone number'}"
+- tapOn:
+    id: "profile"
+    waitToSettleTimeoutMs: 600
+- tapOn:
+    id: "phone"
+    waitToSettleTimeoutMs: 600
+- inputText: "+31 20 1234567"
+- tapOn:
+    id: "save"
+    waitToSettleTimeoutMs: 600
+- assertVisible: "Saved"
+- evalScript: "${output.say = 'Profile | TC_026 | A changed number is there when Profile opens again'}"
+- tapOn:
+    id: "phone"
+    waitToSettleTimeoutMs: 600
+- eraseText: 14
+- inputText: "+31 20 7654321"
+- tapOn:
+    id: "save"
+    waitToSettleTimeoutMs: 600
+- tapOn:
+    id: "back"
+    waitToSettleTimeoutMs: 600
+- tapOn:
+    id: "profile"
+    waitToSettleTimeoutMs: 600
+- assertVisible: '\+31 20 7654321'
+- tapOn:
+    id: "back"
+    waitToSettleTimeoutMs: 600
+# ---------- Help ----------
+- evalScript: "${output.say = 'Help | TC_032 | Send a question'}"
+- tapOn:
+    id: "help"
+    waitToSettleTimeoutMs: 600
+- assertVisible: "Send question"
+- tapOn:
+    id: "question"
+    waitToSettleTimeoutMs: 600
+- inputText: "When is the boiler checked?"
+- tapOn:
+    id: "send"
+    waitToSettleTimeoutMs: 600
+- assertVisible: "Thanks, we will answer.*"
+- tapOn:
+    id: "back"
+    waitToSettleTimeoutMs: 600
+# ---------- Sign out ----------
+- evalScript: "${output.say = 'Sign out | TC_014 | After signing out, Invoices cannot be opened'}"
+- setOrientation: LANDSCAPE_LEFT
+- extendedWaitUntil:
+    visible: "Invoices"
+    timeout: 15000
+- tapOn:
+    id: "sign_out"
+    waitToSettleTimeoutMs: 600
+- assertVisible: "Sign in"
+- evalScript: "${output.cover = 'off'}"
+- back
+- launchApp:
+    clearState: false
+    stopApp: false
+- extendedWaitUntil:
+    visible: "Sign in"
+    timeout: 15000
+- assertNotVisible: "Invoices"
+- evalScript: "${output.say = 'end'}"

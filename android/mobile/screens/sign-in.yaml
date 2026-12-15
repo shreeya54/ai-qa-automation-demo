@@ -1,0 +1,6 @@
+appId: ${APP_ID}
+name: "Screen - Sign in"
+---
+- runFlow: ../subflows/open-signed-out.yaml
+- assertVisible:
+    id: "sign_in"

@@ -1,0 +1,6 @@
+appId: ${APP_ID}
+name: "Screen - Invoices in landscape"
+---
+- runFlow: ../../subflows/sign-in.yaml
+- setOrientation: LANDSCAPE_LEFT
+- assertVisible: "Invoices"

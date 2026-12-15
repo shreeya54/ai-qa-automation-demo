@@ -1,0 +1,11 @@
+appId: ${APP_ID}
+name: "TC_019 Verify a paid invoice cannot be paid again"
+tags:
+  - TC_019
+  - functional
+---
+- runFlow: ../../../subflows/sign-in.yaml
+- tapOn: "December rent.*"
+- assertVisible: "Status: Paid"
+- assertNotVisible:
+    id: "pay"

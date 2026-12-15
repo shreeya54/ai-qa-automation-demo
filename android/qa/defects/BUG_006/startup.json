@@ -1,0 +1,15 @@
+{
+  "device": "Android emulator RentDesk Pixel 6 Pro, Android 16 (API 36), 411 x 891 dp, font 1.0, build 1.0.0",
+  "runs": [
+    3642,
+    3431,
+    3436,
+    3466,
+    3322
+  ],
+  "medianMs": 3436,
+  "limitMs": 2000,
+  "verdict": "Fail",
+  "memoryKb": 58850,
+  "date": "2026-12-09"
+}

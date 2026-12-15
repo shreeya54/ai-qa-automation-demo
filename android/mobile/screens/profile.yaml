@@ -1,0 +1,12 @@
+appId: ${APP_ID}
+name: "Screen - Profile"
+---
+- runFlow: ../subflows/sign-in.yaml
+- tapOn:
+    id: "profile"
+- tapOn:
+    id: "phone"
+- inputText: "+31 20 1234567"
+- tapOn:
+    id: "save"
+- assertVisible: "Saved"

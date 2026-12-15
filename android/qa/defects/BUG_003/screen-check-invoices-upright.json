@@ -1,0 +1,11 @@
+{
+  "elements": 12,
+  "problems": [
+    "text in the area of the status bar: Invoices (54%); look at the screenshot to see if it can be read",
+    "no label: #sign_out can be tapped but has no text or content description, so a screen reader says nothing",
+    "small touch target: #sign_out is 32 x 32 dp; at least 48 x 48 dp",
+    "under the status bar: #sign_out is 54% behind it, and its centre cannot be tapped"
+  ],
+  "device": "Android emulator RentDesk Pixel 6 Pro, Android 16 (API 36), 411 x 891 dp, font 1.0",
+  "date": "2026-12-15"
+}

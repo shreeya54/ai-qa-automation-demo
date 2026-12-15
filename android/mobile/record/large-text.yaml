@@ -1,0 +1,35 @@
+# Every screen at 130% text size, for the recording. Not a test case.
+appId: ${APP_ID}
+name: "Recording - every screen at 130% text size"
+---
+- runFlow: ../subflows/open-signed-out.yaml
+- evalScript: "${output.say = 'Large text | TC_009 | Sign in at 130% text size'}"
+- assertVisible:
+    id: "password"
+- evalScript: "${output.say = 'cut'}"
+- runFlow: ../subflows/type-and-sign-in.yaml
+- evalScript: "${output.say = 'Large text | TC_021 | Invoices and an invoice at 130% text size'}"
+- assertVisible: "January rent.*"
+- tapOn:
+    text: "January rent.*"
+    waitToSettleTimeoutMs: 600
+- assertVisible: "Status: Unpaid"
+- tapOn:
+    id: "back"
+    waitToSettleTimeoutMs: 600
+- evalScript: "${output.say = 'Large text | TC_029 | Profile at 130% text size'}"
+- tapOn:
+    id: "profile"
+    waitToSettleTimeoutMs: 600
+- assertVisible:
+    id: "phone"
+- tapOn:
+    id: "back"
+    waitToSettleTimeoutMs: 600
+- evalScript: "${output.say = 'Large text | TC_034 | Help at 130% text size'}"
+- tapOn:
+    id: "help"
+    waitToSettleTimeoutMs: 600
+- assertVisible: "Send question"
+- assertVisible: "Send question"
+- evalScript: "${output.say = 'end'}"

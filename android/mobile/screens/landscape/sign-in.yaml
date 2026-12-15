@@ -1,0 +1,7 @@
+appId: ${APP_ID}
+name: "Screen - Sign in in landscape"
+---
+- runFlow: ../../subflows/open-signed-out.yaml
+- setOrientation: LANDSCAPE_LEFT
+- assertVisible:
+    id: "sign_in"

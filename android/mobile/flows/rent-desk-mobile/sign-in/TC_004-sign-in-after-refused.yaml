@@ -1,0 +1,25 @@
+appId: ${APP_ID}
+name: "TC_004 Verify a tenant can sign in after a refused try"
+tags:
+  - TC_004
+  - functional
+---
+- runFlow: ../../../subflows/open-signed-out.yaml
+- tapOn:
+    id: "email"
+- inputText: ${TENANT_EMAIL}
+# 12 characters, not the password of the account
+- evalScript: ${output.other = 'x'.repeat(12)}
+- tapOn:
+    id: "password"
+- inputText: ${output.other}
+- tapOn:
+    id: "sign_in"
+- assertVisible: "Email or password is wrong"
+- tapOn:
+    id: "password"
+- eraseText: 12
+- inputText: ${TENANT_PASSWORD}
+- tapOn:
+    id: "sign_in"
+- assertVisible: "Invoices"

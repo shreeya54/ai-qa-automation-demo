@@ -1,0 +1,13 @@
+appId: ${APP_ID}
+name: "TC_008 Verify Sign out returns to Sign in"
+tags:
+  - TC_008
+  - functional
+---
+- runFlow: ../../../subflows/sign-in.yaml
+- tapOn:
+    id: "sign_out"
+- assertVisible: "Sign in"
+- assertVisible:
+    id: "sign_in"
+- assertNotVisible: "Invoices"

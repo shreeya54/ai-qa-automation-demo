@@ -1,0 +1,3 @@
+# Maestro reads this when it runs the flows folder. "**" includes the flows in sub-folders (one per design).
+flows:
+  - "**"

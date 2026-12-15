@@ -1,0 +1,11 @@
+# After the app is opened again: waits for its first screen, and signs in only when it asks for it.
+appId: ${APP_ID}
+---
+- extendedWaitUntil:
+    visible: "Sign in|Invoices"
+    timeout: 15000
+- runFlow:
+    when:
+      visible:
+        id: "sign_in"
+    file: type-and-sign-in.yaml

@@ -1,0 +1,19 @@
+appId: ${APP_ID}
+name: "TC_001 Verify a tenant signs in and sees Invoices"
+tags:
+  - TC_001
+  - functional
+  - smoke
+---
+- runFlow: ../../../subflows/open-signed-out.yaml
+- tapOn:
+    id: "email"
+- inputText: ${TENANT_EMAIL}
+- tapOn:
+    id: "password"
+- inputText: ${TENANT_PASSWORD}
+- tapOn:
+    id: "sign_in"
+- assertVisible: "Invoices"
+- assertNotVisible:
+    id: "sign_in"

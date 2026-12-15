@@ -1,0 +1,10 @@
+# Opens the app from a fresh start, upright and signed out.
+appId: ${APP_ID}
+---
+- setOrientation: PORTRAIT
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "sign_in"
+    timeout: 15000

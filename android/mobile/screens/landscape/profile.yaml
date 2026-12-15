@@ -1,0 +1,9 @@
+appId: ${APP_ID}
+name: "Screen - Profile in landscape"
+---
+- runFlow: ../../subflows/sign-in.yaml
+- setOrientation: LANDSCAPE_LEFT
+- tapOn:
+    id: "profile"
+- assertVisible:
+    id: "phone"

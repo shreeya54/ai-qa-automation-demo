@@ -1,0 +1,8 @@
+appId: ${APP_ID}
+name: "Screen - Help in landscape"
+---
+- runFlow: ../../subflows/sign-in.yaml
+- setOrientation: LANDSCAPE_LEFT
+- tapOn:
+    id: "help"
+- assertVisible: "Send question"

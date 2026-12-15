@@ -1,0 +1,22 @@
+appId: ${APP_ID}
+name: "TC_014 Verify Invoices cannot be opened after signing out"
+tags:
+  - TC_014
+  - security
+onFlowComplete:
+  - setOrientation: PORTRAIT
+---
+- runFlow: ../../../subflows/sign-in.yaml
+- setOrientation: LANDSCAPE_LEFT
+- assertVisible: "Invoices"
+- tapOn:
+    id: "sign_out"
+- assertVisible: "Sign in"
+- back
+- launchApp:
+    clearState: false
+    stopApp: false
+- extendedWaitUntil:
+    visible: "Sign in"
+    timeout: 15000
+- assertNotVisible: "Invoices"

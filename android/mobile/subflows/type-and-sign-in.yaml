@@ -1,0 +1,14 @@
+# Types the test tenant's email and password and signs in. The values come from mobile/.env.
+appId: ${APP_ID}
+---
+- tapOn:
+    id: "email"
+- inputText: ${TENANT_EMAIL}
+- tapOn:
+    id: "password"
+- inputText: ${TENANT_PASSWORD}
+- tapOn:
+    id: "sign_in"
+- extendedWaitUntil:
+    visible: "Invoices"
+    timeout: 15000

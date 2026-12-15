@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "base": "master",
+  "skills": {
+    "path": ".claude/skills"
+  },
+  "node": "24",
+  "runners": {
+    "linux": "ubuntu-latest"
+  },
+  "timeouts": {
+    "gate": 45,
+    "web": 30,
+    "mobile": 60,
+    "report": 15
+  },
+  "evidenceDays": 90,
+  "mobile": {
+    "values": {
+      "APP_ID": "com.qa.rentdesk"
+    },
+    "secrets": [
+      "TENANT_EMAIL",
+      "TENANT_PASSWORD"
+    ],
+    "suites": {
+      "smoke": "smoke",
+      "full": ""
+    },
+    "android": {
+      "apk": {
+        "path": "app/rentdesk.apk"
+      },
+      "api": 36,
+      "profile": "pixel_6_pro",
+      "maestro": "2.13.0"
+    },
+    "ios": {
+      "enabled": false,
+      "runner": [
+        "self-hosted",
+        "macOS",
+        "qa-mac"
+      ],
+      "app": "TO CONFIRM",
+      "device": "iPhone 15"
+    }
+  },
+  "codeCoverage": false,
+  "triggers": {
+    "pr": {
+      "mobile": false,
+      "newestMain": "off"
+    },
+    "deploy": {
+      "on": "push",
+      "environment": "qa"
+    },
+    "nightly": {
+      "cron": "30 18 * * *"
+    },
+    "release": {
+      "tags": "v*-rc*"
+    },
+    "production": {
+      "enabled": false,
+      "urlVariable": "PROD_BASE_URL",
+      "environment": "production"
+    },
+    "health": {
+      "weekly": "0 2 * * 1",
+      "quarterly": "0 3 1 1,4,7,10 *"
+    }
+  },
+  "production": []
+}

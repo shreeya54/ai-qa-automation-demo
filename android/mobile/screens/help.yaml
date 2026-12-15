@@ -1,0 +1,7 @@
+appId: ${APP_ID}
+name: "Screen - Help"
+---
+- runFlow: ../subflows/sign-in.yaml
+- tapOn:
+    id: "help"
+- assertVisible: "Send question"

@@ -1,0 +1,13 @@
+appId: ${APP_ID}
+name: "TC_016 Verify an unpaid invoice has Pay now"
+tags:
+  - TC_016
+  - functional
+  - smoke
+---
+- runFlow: ../../../subflows/sign-in.yaml
+- tapOn: "January rent.*"
+- assertVisible: 'Amount: €850\.00'
+- assertVisible: "Status: Unpaid"
+- assertVisible:
+    id: "pay"

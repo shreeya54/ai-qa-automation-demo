@@ -1,0 +1,7 @@
+appId: ${APP_ID}
+name: "Screen - Invoice"
+---
+- runFlow: ../subflows/sign-in.yaml
+- tapOn: "January rent.*"
+- assertVisible:
+    id: "pay"

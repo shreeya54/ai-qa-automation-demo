@@ -1,0 +1,5 @@
+# Signs in as the test tenant from a fresh start. The values come from mobile/.env.
+appId: ${APP_ID}
+---
+- runFlow: open-signed-out.yaml
+- runFlow: type-and-sign-in.yaml

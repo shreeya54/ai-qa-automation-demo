@@ -1,0 +1,8 @@
+{
+  "apk": "rentdesk.apk",
+  "problems": [
+    "allowBackup is on: app data, including sign-in data, goes into device backups",
+    "plain http is allowed (usesCleartextTraffic): traffic can be read on the network"
+  ],
+  "date": "2026-12-09"
+}

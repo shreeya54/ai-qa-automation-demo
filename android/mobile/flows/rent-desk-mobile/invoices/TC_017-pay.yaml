@@ -1,0 +1,14 @@
+appId: ${APP_ID}
+name: "TC_017 Verify a tenant pays an unpaid invoice"
+tags:
+  - TC_017
+  - functional
+---
+- runFlow: ../../../subflows/sign-in.yaml
+- tapOn: "January rent.*"
+- tapOn:
+    id: "pay"
+- assertVisible: "Payment received"
+- assertVisible: "Status: Paid"
+- assertNotVisible:
+    id: "pay"

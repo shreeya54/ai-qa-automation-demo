@@ -1,0 +1,8 @@
+appId: ${APP_ID}
+name: "Screen - Invoice in landscape"
+---
+- runFlow: ../../subflows/sign-in.yaml
+- setOrientation: LANDSCAPE_LEFT
+- tapOn: "January rent.*"
+- assertVisible:
+    id: "pay"

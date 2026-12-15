@@ -1,0 +1,15 @@
+appId: ${APP_ID}
+name: "TC_007 Verify sign in is refused when the email is empty"
+tags:
+  - TC_007
+  - functional
+---
+- runFlow: ../../../subflows/open-signed-out.yaml
+- tapOn:
+    id: "password"
+- inputText: ${TENANT_PASSWORD}
+- tapOn:
+    id: "sign_in"
+- assertVisible: "Enter your email and password"
+- assertVisible:
+    id: "sign_in"

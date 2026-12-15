@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testcase name="TC_032 Verify a tenant sends a question from Help [functional]" time="16.719439" classname="test" file="mobile\appium\rent-desk-mobile\help.test.mjs"/>
+	<testcase name="TC_033 Verify an empty question is refused [functional]" time="16.782407" classname="test" file="mobile\appium\rent-desk-mobile\help.test.mjs" failure="Expected values to be strictly equal:&#10;+ actual - expected&#10;&#10;+ 'Thanks, we will answer within 2 working days'&#10;- 'Enter your question'&#10;">
+		<failure type="testCodeFailure" message="Expected values to be strictly equal:&#10;+ actual - expected&#10;&#10;+ 'Thanks, we will answer within 2 working days'&#10;- 'Enter your question'">
+[Error [ERR_TEST_FAILURE]: Expected values to be strictly equal:
++ actual - expected
+
++ 'Thanks, we will answer within 2 working days'
+- 'Enter your question'
+] {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Thanks, we will answer within 2 working days'
+  - 'Enter your question'
+  
+      at TestContext.&lt;anonymous> (mobile/appium/rent-desk-mobile/help.test.mjs:34:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Thanks, we will answer within 2 working days',
+    expected: 'Enter your question',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+}
+		</failure>
+	</testcase>
+	<!-- tests 2 -->
+	<!-- suites 0 -->
+	<!-- pass 1 -->
+	<!-- fail 1 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 0 -->
+	<!-- todo 0 -->
+	<!-- duration_ms 33643.0652 -->
+</testsuites>

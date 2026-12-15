@@ -1,0 +1,26 @@
+appId: ${APP_ID}
+name: "TC_026 Verify a changed phone number is shown when Profile is opened again"
+tags:
+  - TC_026
+  - functional
+---
+- runFlow: ../../../subflows/sign-in.yaml
+- tapOn:
+    id: "profile"
+- tapOn:
+    id: "phone"
+- inputText: "+31 20 1234567"
+- tapOn:
+    id: "save"
+- assertVisible: "Saved"
+- tapOn:
+    id: "phone"
+- eraseText: 14
+- inputText: "+31 20 7654321"
+- tapOn:
+    id: "save"
+- tapOn:
+    id: "back"
+- tapOn:
+    id: "profile"
+- assertVisible: '\+31 20 7654321'

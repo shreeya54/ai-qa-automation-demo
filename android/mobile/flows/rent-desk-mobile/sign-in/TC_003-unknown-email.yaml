@@ -1,0 +1,18 @@
+appId: ${APP_ID}
+name: "TC_003 Verify sign in is refused when the email has no account"
+tags:
+  - TC_003
+  - functional
+---
+- runFlow: ../../../subflows/open-signed-out.yaml
+- tapOn:
+    id: "email"
+- inputText: "nobody@rentdesk.test"
+- tapOn:
+    id: "password"
+- inputText: ${TENANT_PASSWORD}
+- tapOn:
+    id: "sign_in"
+- assertVisible: "Email or password is wrong"
+- assertVisible:
+    id: "sign_in"

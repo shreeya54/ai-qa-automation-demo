@@ -1,0 +1,14 @@
+appId: ${APP_ID}
+name: "TC_018 Verify Invoices shows Paid after an invoice is paid"
+tags:
+  - TC_018
+  - functional
+  - smoke
+---
+- runFlow: ../../../subflows/sign-in.yaml
+- tapOn: "January rent.*"
+- tapOn:
+    id: "pay"
+- tapOn:
+    id: "back"
+- assertVisible: 'January rent.*€850\.00\W+Paid'

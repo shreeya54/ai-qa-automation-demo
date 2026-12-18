@@ -6,7 +6,7 @@
 
 <p align="center">
   <em>A demo project: AI agents test Rent Manage, a web app, and Rent Desk, an Android app, from the requirements to the release report.</em><br>
-  <sub>Eleven QA skills for web apps, mobile apps, APIs and load. They test like a QA engineer, and stop where a person decides.</sub>
+  <sub>Twelve QA skills for web apps, mobile apps, APIs and load. They test like a QA engineer, and stop where a person decides.</sub>
 </p>
 
 <p align="center">
@@ -48,25 +48,26 @@ https://github.com/user-attachments/assets/5ea8015b-a4c7-4798-9795-4ed767da0768
 
 **Android.** The whole Android app, run by Maestro on an emulator, fast forwarded to 42 seconds. It shows 24 test cases, each with its number on top: sign in, invoices and a payment, profile, help, sign out, and every screen at large text and on a small phone. The password field is covered: the app shows the password as plain text, which is one of the bugs found.
 
-## The eleven skills
+## The twelve skills
 
 <p align="center">
-  <img src="assets/skills-flow.svg" width="880" alt="The eleven skills in order, and where a person decides">
+  <img src="assets/skills-flow.svg" width="880" alt="The eleven testing skills in order, and where a person decides">
 </p>
 
 | # | Skill | What it does | What it made |
 |---|---|---|---|
 | 1 | `qa-context` | Detects the stack and sets the test tools, devices, environments and thresholds | Web: [context](web/qa/context.md)<br>Android: [context](android/qa/context.md) |
 | 2 | `spec-to-tests` | Reviews the requirements against the build, raises gaps, writes the test plan and test cases | Web: [test plan](web/qa/test-design/login/Test%20Plan.xlsx) · [test cases](web/qa/test-design/login/Test%20Cases.xlsx)<br>Android: [test plan](android/qa/test-design/rent-desk-mobile/Test%20Plan.xlsx) · [test cases](android/qa/test-design/rent-desk-mobile/Test%20Cases.xlsx) |
-| 3 | `web-e2e-author` | Automates the test cases in Playwright across browsers and widths, with accessibility checks | Web: [tests](web/e2e/) · [run report](web/reports/playwright-report.html) · [recording](web/recordings/whole-flow.webm) |
-| 4 | `mobile-flow-author` | Automates the test cases of a mobile app in Maestro, and in Appium for web views and real iPhones; checks every screen at large text and in landscape, start time, package security and crashes | Android: [Maestro flows](android/mobile/flows/) · [Appium tests](android/mobile/appium/) · [run report](android/reports/mobile-run-report.html) · [recording](android/recordings/whole-flow.webm) |
-| 5 | `api-spec-to-tests` | Tests every endpoint of an API from its Swagger file or Postman collection: right answers, wrong input, sign-in, other people's data and the money rules | Web: [API report](web/reports/api-report.html) · [tests](web/e2e/tests/api/) · [spec](web/qa/api/openapi.draft.yaml) · [Postman](web/qa/api/postman_collection.json) |
-| 6 | `perf-baseline` | Tests with k6 how the app does with many people: smoke, load, stress, spike, soak, breakpoint and volume. More than 1 person only after somebody agrees to the number. With Lighthouse it measures how fast each page opens on a phone, also behind the login | Web: [performance report](web/reports/performance-report.html) · [tests](web/performance/) |
-| 7 | `test-quality-gate` | Proves each test fails when the app is broken, runs it 5 times, blocks weak tests | Web: [gate](web/reports/test-quality-gate.html)<br>Android: [gate](android/reports/test-quality-gate.html) |
-| 8 | `failure-triage` | Sorts each failure into product bug, test problem or environment, with its evidence | Web: [triage](web/qa/defects/triage.html)<br>Android: [triage](android/qa/defects/triage.html) |
+| 3 | `web-e2e-author` | Automates the test cases in Playwright across browsers and widths, with accessibility checks | Web: [tests](web/e2e/) · [run report](https://shreeya54.github.io/ai-qa-automation-demo/web/reports/playwright-report.html) · [recording](web/recordings/whole-flow.webm) |
+| 4 | `mobile-flow-author` | Automates the test cases of a mobile app in Maestro, and in Appium for web views and real iPhones; checks every screen at large text and in landscape, start time, package security and crashes | Android: [Maestro flows](android/mobile/flows/) · [Appium tests](android/mobile/appium/) · [run report](https://shreeya54.github.io/ai-qa-automation-demo/android/reports/mobile-run-report.html) · [recording](android/recordings/whole-flow.webm) |
+| 5 | `api-spec-to-tests` | Tests every endpoint of an API from its Swagger file or Postman collection: right answers, wrong input, sign-in, other people's data and the money rules | Web: [API report](https://shreeya54.github.io/ai-qa-automation-demo/web/reports/api-report.html) · [tests](web/e2e/tests/api/) · [spec](web/qa/api/openapi.draft.yaml) · [Postman](web/qa/api/postman_collection.json) |
+| 6 | `perf-baseline` | Tests with k6 how the app does with many people: smoke, load, stress, spike, soak, breakpoint and volume. More than 1 person only after somebody agrees to the number. With Lighthouse it measures how fast each page opens on a phone, also behind the login | Web: [performance report](https://shreeya54.github.io/ai-qa-automation-demo/web/reports/performance-report.html) · [tests](web/performance/) |
+| 7 | `test-quality-gate` | Proves each test fails when the app is broken, runs it 5 times, blocks weak tests | Web: [gate](https://shreeya54.github.io/ai-qa-automation-demo/web/reports/test-quality-gate.html)<br>Android: [gate](https://shreeya54.github.io/ai-qa-automation-demo/android/reports/test-quality-gate.html) |
+| 8 | `failure-triage` | Sorts each failure into product bug, test problem or environment, with its evidence | Web: [triage](https://shreeya54.github.io/ai-qa-automation-demo/web/qa/defects/triage.html)<br>Android: [triage](https://shreeya54.github.io/ai-qa-automation-demo/android/qa/defects/triage.html) |
 | 9 | `defect-reporter` | Writes each bug with steps, expected vs actual, severity and evidence, and keeps the Excel bug report | Web: [bug report](web/qa/defects/Bug%20Report.xlsx) · [each bug](web/qa/defects/)<br>Android: [bug report](android/qa/defects/Bug%20Report.xlsx) · [each bug](android/qa/defects/) |
-| 10 | `ci-pipeline` | Runs the tests on every pull request, after a deploy, nightly and at release, each with a gate | Web: [workflows](web/.github/workflows/) · [CI/CD report](web/reports/ci-cd-report.html)<br>Android: [workflows](android/.github/workflows/) · [CI/CD report](android/reports/ci-cd-report.html) |
+| 10 | `ci-pipeline` | Runs the tests on every pull request, after a deploy, nightly and at release, each with a gate | Web: [workflows](web/.github/workflows/) · [CI/CD report](https://shreeya54.github.io/ai-qa-automation-demo/web/reports/ci-cd-report.html)<br>Android: [workflows](android/.github/workflows/) · [CI/CD report](https://shreeya54.github.io/ai-qa-automation-demo/android/reports/ci-cd-report.html) |
 | 11 | `qa-run-report` | Collects the plan, cases, results and bugs into one workbook for the client | Web: [QA Report.xlsx](web/qa/report/QA%20Report.xlsx)<br>Android: [QA Report.xlsx](android/qa/report/QA%20Report.xlsx) |
+| 12 | `qa-dashboard` | Shows on one page the latest result of every test, what changed since the run before, the test cases, bugs and reports | Web: [dashboard](https://shreeya54.github.io/ai-qa-automation-demo/web/dashboard.html), a read-only copy |
 
 ## Why each test failed
 
@@ -128,6 +129,22 @@ Each page is opened at least 3 times, and the middle value counts. When the comp
 
 **Android.** The same 7 workflows, with an Android emulator in GitHub Actions. They have not run on GitHub yet: the CI/CD report of Android shows the results of a run on a computer.
 
+## Dashboard
+
+<p align="center">
+  <img src="assets/dashboard.png" width="880" alt="The dashboard: 33 of 428 tests fail, 380 passed, 15 not run, and 7 tests fixed since the run before, none regressed">
+</p>
+
+One page with the latest result of every test, web and API, and what changed since the run before: which tests were fixed and which regressed. A bug whose tests pass again is marked as ready for QA to retest. It also shows the test cases, the bugs, the speed report, every run and every report. [Open the dashboard](https://shreeya54.github.io/ai-qa-automation-demo/web/dashboard.html) and click through it. It is a read-only copy, so it cannot start a test.
+
+<p align="center">
+  <img src="assets/dashboard-areas.png" width="880" alt="Results by area: each area with its number of tests, a bar of passed and failed tests, and the pass rate">
+</p>
+
+This copy only shows the results. On a tester's own computer, the same dashboard can also run the tests.
+
+Its numbers differ from the table below: the dashboard counts each test once with its newest result, and the table counts one full test run.
+
 ## The numbers
 
 | | Rent Manage, web | Rent Desk, Android |
@@ -157,6 +174,7 @@ ai-qa-automation-demo/
 ├── README.md
 ├── assets/                      the pictures in this README
 ├── web/                         Rent Manage, the web app for landlords
+│   ├── dashboard.html           the dashboard, a read-only copy
 │   ├── qa/
 │   │   ├── context.md           the project file: stack, browsers, sizes, environments, roles
 │   │   ├── test-design/login/   Test Plan.xlsx and Test Cases.xlsx
@@ -188,4 +206,4 @@ ai-qa-automation-demo/
     └── recordings/              whole-flow.webm, the whole Android app in 42 seconds
 ```
 
-Each HTML report is one file: download it and open it in a browser. The Excel files open in Excel or Google Sheets.
+Each HTML report opens as a web page from the links above. It is also one file: download it and open it in a browser. The Excel files open in Excel or Google Sheets.
